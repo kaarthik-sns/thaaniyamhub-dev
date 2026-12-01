@@ -132,6 +132,135 @@ class ThaaniyamHub_Cashfree_Payout_API {
     }
 
     /**
+     * Get configured Cashfree Payout Public Key (for 2FA / dynamic IP environments).
+     * Supports constant/env override CASHFREE_PAYOUT_PUBLIC_KEY / CASHFREE_PAYOUT_PUBLIC_KEY_PATH.
+     * Can be either raw PEM text or a path to a .pem file.
+     *
+     * @return string
+     */
+    public function get_public_key() {
+        if ( defined( 'CASHFREE_PAYOUT_PUBLIC_KEY' ) && ! empty( constant( 'CASHFREE_PAYOUT_PUBLIC_KEY' ) ) ) {
+            $key = (string) constant( 'CASHFREE_PAYOUT_PUBLIC_KEY' );
+        } elseif ( defined( 'CASHFREE_PAYOUT_PUBLIC_KEY_PATH' ) && ! empty( constant( 'CASHFREE_PAYOUT_PUBLIC_KEY_PATH' ) ) ) {
+            $path = (string) constant( 'CASHFREE_PAYOUT_PUBLIC_KEY_PATH' );
+            $key  = ( file_exists( $path ) && is_readable( $path ) ) ? (string) file_get_contents( $path ) : '';
+        } else {
+            $env_key = getenv( 'CASHFREE_PAYOUT_PUBLIC_KEY' );
+            if ( false !== $env_key && '' !== $env_key ) {
+                $key = (string) $env_key;
+            } else {
+                $env_path = getenv( 'CASHFREE_PAYOUT_PUBLIC_KEY_PATH' );
+                if ( false !== $env_path && '' !== $env_path && file_exists( $env_path ) && is_readable( $env_path ) ) {
+                    $key = (string) file_get_contents( $env_path );
+                } else {
+                    $key = (string) get_option( 'thaaniyamhub_cashfree_payout_public_key', '' );
+                }
+            }
+        }
+
+        $key = trim( (string) $key );
+
+        // If the configured key value is a file path on disk, load its contents
+        if ( ! empty( $key ) && strlen( $key ) < 500 && file_exists( $key ) && is_file( $key ) && is_readable( $key ) ) {
+            $file_contents = @file_get_contents( $key );
+            if ( false !== $file_contents && ! empty( $file_contents ) ) {
+                $key = trim( (string) $file_contents );
+            }
+        }
+
+        return $key;
+    }
+
+    /**
+     * Check if a Public Key is configured for 2FA.
+     *
+     * @return bool
+     */
+    public function has_public_key() {
+        $pk = $this->get_public_key();
+        return ! empty( $pk );
+    }
+
+    /**
+     * Format a raw public key string or Base64 block into valid PEM format.
+     *
+     * @param string $key_string
+     * @return string
+     */
+    public function format_public_key_pem( $key_string ) {
+        $key = trim( (string) $key_string );
+        if ( empty( $key ) ) {
+            return '';
+        }
+
+        // If it's a file path, read it
+        if ( strlen( $key ) < 500 && file_exists( $key ) && is_file( $key ) && is_readable( $key ) ) {
+            $content = @file_get_contents( $key );
+            if ( false !== $content && ! empty( $content ) ) {
+                $key = trim( (string) $content );
+            }
+        }
+
+        // Strip any existing PEM headers, footers, carriage returns, and all whitespace
+        $clean = preg_replace( '/-----BEGIN [^-]+-----/', '', $key );
+        $clean = preg_replace( '/-----END [^-]+-----/', '', $clean );
+        $clean = preg_replace( '/\s+/', '', $clean );
+
+        if ( empty( $clean ) ) {
+            return '';
+        }
+
+        // Always format into canonical 64-column PEM with standard \n
+        return "-----BEGIN PUBLIC KEY-----\n" . chunk_split( $clean, 64, "\n" ) . "-----END PUBLIC KEY-----\n";
+    }
+
+    /**
+     * Generate dynamic RSA signature for Cashfree 2FA (X-Cf-Signature header).
+     * Encrypts "$clientId . '.' . $timestamp" with the RSA Public Key using OAEP padding.
+     *
+     * @param string $client_id
+     * @param string $public_key_raw
+     * @return string Base64 encoded signature or empty string on failure/unconfigured.
+     */
+    public function generate_public_key_signature( $client_id = '', $public_key_raw = '' ) {
+        if ( ! extension_loaded( 'openssl' ) ) {
+            thaaniyamhub_log( 'Cashfree_Payout_API: OpenSSL extension is not available in PHP to generate 2FA signature.', 'error', 'thaaniyamhub-cashfree-payout' );
+            return '';
+        }
+
+        $client_id = ! empty( $client_id ) ? trim( (string) $client_id ) : $this->get_client_id();
+        $key_raw   = ! empty( $public_key_raw ) ? trim( (string) $public_key_raw ) : $this->get_public_key();
+
+        if ( empty( $client_id ) || empty( $key_raw ) ) {
+            return '';
+        }
+
+        $pem     = $this->format_public_key_pem( $key_raw );
+        $pub_key = openssl_pkey_get_public( $pem );
+
+        if ( false === $pub_key ) {
+            thaaniyamhub_log( 'Cashfree_Payout_API: Invalid OpenSSL public key. Check PEM formatting. Error: ' . openssl_error_string(), 'error', 'thaaniyamhub-cashfree-payout' );
+            return '';
+        }
+
+        $plain_data = $client_id . '.' . time();
+        $encrypted  = '';
+
+        $success = openssl_public_encrypt( $plain_data, $encrypted, $pub_key, OPENSSL_PKCS1_OAEP_PADDING );
+
+        if ( is_resource( $pub_key ) ) {
+            openssl_free_key( $pub_key );
+        }
+
+        if ( ! $success || empty( $encrypted ) ) {
+            thaaniyamhub_log( 'Cashfree_Payout_API: openssl_public_encrypt failed: ' . openssl_error_string(), 'error', 'thaaniyamhub-cashfree-payout' );
+            return '';
+        }
+
+        return base64_encode( $encrypted );
+    }
+
+    /**
      * Check if Cashfree Payout API credentials are configured.
      *
      * @return bool
@@ -150,7 +279,7 @@ class ThaaniyamHub_Cashfree_Payout_API {
      * @param string $request_id
      * @return array
      */
-    public function get_v2_headers( $client_id = '', $client_secret = '', $request_id = '' ) {
+    public function get_v2_headers( $client_id = '', $client_secret = '', $request_id = '', $public_key = '' ) {
         $client_id     = ! empty( $client_id ) ? trim( (string) $client_id ) : $this->get_client_id();
         $client_secret = ! empty( $client_secret ) ? trim( (string) $client_secret ) : $this->get_client_secret();
         $req_id        = ! empty( $request_id ) ? $request_id : ( 'cf-po-' . time() . '-' . wp_rand( 1000, 9999 ) );
@@ -164,6 +293,14 @@ class ThaaniyamHub_Cashfree_Payout_API {
             'Content-Type'    => 'application/json',
             'Accept'          => 'application/json',
         ];
+
+        // If public key is configured, generate dynamic x-cf-signature header for 2FA
+        $signature = $this->generate_public_key_signature( $client_id, $public_key );
+        if ( ! empty( $signature ) ) {
+            $headers['x-cf-signature'] = $signature;
+        }
+
+        return $headers;
     }
 
     /**
@@ -177,7 +314,7 @@ class ThaaniyamHub_Cashfree_Payout_API {
      * @param string $env
      * @return array|WP_Error Decoded response array or WP_Error.
      */
-    public function request( $method, $endpoint, $payload = [], $client_id = '', $client_secret = '', $env = '' ) {
+    public function request( $method, $endpoint, $payload = [], $client_id = '', $client_secret = '', $env = '', $public_key = '' ) {
         $client_id     = ! empty( $client_id ) ? trim( (string) $client_id ) : $this->get_client_id();
         $client_secret = ! empty( $client_secret ) ? trim( (string) $client_secret ) : $this->get_client_secret();
         $env_to_use    = ! empty( $env ) ? $env : $this->get_environment();
@@ -191,7 +328,7 @@ class ThaaniyamHub_Cashfree_Payout_API {
 
         $base_url = ( 'production' === $env_to_use ) ? self::PROD_URL : self::SANDBOX_URL;
         $url      = $base_url . $endpoint;
-        $headers  = $this->get_v2_headers( $client_id, $client_secret );
+        $headers  = $this->get_v2_headers( $client_id, $client_secret, '', $public_key );
 
         $args = [
             'method'    => strtoupper( $method ),
@@ -243,10 +380,11 @@ class ThaaniyamHub_Cashfree_Payout_API {
      * @param string $env
      * @return string|WP_Error
      */
-    public function get_auth_token( $force_refresh = false, $client_id = '', $client_secret = '', $env = '' ) {
+    public function get_auth_token( $force_refresh = false, $client_id = '', $client_secret = '', $env = '', $public_key = '' ) {
         $client_id     = ! empty( $client_id ) ? trim( (string) $client_id ) : $this->get_client_id();
         $client_secret = ! empty( $client_secret ) ? trim( (string) $client_secret ) : $this->get_client_secret();
         $env           = ! empty( $env ) ? trim( (string) $env ) : $this->get_environment();
+        $public_key    = ! empty( $public_key ) ? trim( (string) $public_key ) : $this->get_public_key();
 
         if ( empty( $client_id ) || empty( $client_secret ) ) {
             return new WP_Error(
@@ -255,7 +393,7 @@ class ThaaniyamHub_Cashfree_Payout_API {
             );
         }
 
-        $transient_key = self::TOKEN_TRANSIENT_KEY . '_' . md5( $client_id . '_' . $env );
+        $transient_key = self::TOKEN_TRANSIENT_KEY . '_' . md5( $client_id . '_' . $env . ( ! empty( $public_key ) ? '_' . md5( $public_key ) : '' ) );
 
         if ( ! $force_refresh ) {
             $cached_token = get_transient( $transient_key );
@@ -272,6 +410,15 @@ class ThaaniyamHub_Cashfree_Payout_API {
             'Content-Type'    => 'application/json',
             'Accept'          => 'application/json',
         ];
+
+        // 2FA RSA signature if public key provided (bypasses static IP whitelisting)
+        if ( ! empty( $public_key ) ) {
+            $signature = $this->generate_public_key_signature( $client_id, $public_key );
+            if ( ! empty( $signature ) ) {
+                $headers['X-Cf-Signature'] = $signature;
+                $headers['x-cf-signature'] = $signature;
+            }
+        }
 
         $response = wp_remote_post( $url, [
             'headers'   => $headers,
@@ -314,8 +461,8 @@ class ThaaniyamHub_Cashfree_Payout_API {
      * @param string $env
      * @return array|WP_Error
      */
-    public function get_balance( $client_id = '', $client_secret = '', $env = '' ) {
-        $token = $this->get_auth_token( false, $client_id, $client_secret, $env );
+    public function get_balance( $client_id = '', $client_secret = '', $env = '', $public_key = '', $force_refresh = false ) {
+        $token = $this->get_auth_token( $force_refresh, $client_id, $client_secret, $env, $public_key );
         if ( is_wp_error( $token ) ) {
             return $token;
         }

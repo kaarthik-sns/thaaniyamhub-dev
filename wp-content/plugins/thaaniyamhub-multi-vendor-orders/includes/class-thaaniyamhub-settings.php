@@ -396,6 +396,15 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
                     'placeholder' => __( 'Enter Cashfree Payout Secret Key', 'thaaniyamhub-multi-vendor-orders' ),
                 ],
                 [
+                    'title'       => __( 'Cashfree Payout Public Key (2FA)', 'thaaniyamhub-multi-vendor-orders' ),
+                    'desc'        => __( 'Required if your server IP is not whitelisted in Cashfree. Paste your Public Key (.pem) content downloaded from Cashfree Payout Dashboard &rarr; Developers &rarr; Two-Factor Authentication &rarr; Public Key, or enter the full server path to your .pem file. Dynamic RSA signatures (X-Cf-Signature) are automatically generated for all API requests.', 'thaaniyamhub-multi-vendor-orders' ),
+                    'id'          => 'thaaniyamhub_cashfree_payout_public_key',
+                    'type'        => 'textarea',
+                    'default'     => '',
+                    'placeholder' => "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...\n-----END PUBLIC KEY-----",
+                    'css'         => 'min-height: 120px; font-family: monospace; font-size: 12px; width: 100%; max-width: 600px;',
+                ],
+                [
                     'title'       => __( 'Webhook Secret Key', 'thaaniyamhub-multi-vendor-orders' ),
                     'desc'        => __( 'Secret configured in Cashfree Payout Dashboard -> Webhooks for verifying callbacks.', 'thaaniyamhub-multi-vendor-orders' ),
                     'id'          => 'thaaniyamhub_cashfree_payout_webhook_secret',
@@ -616,7 +625,18 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
                 $client_id = sanitize_text_field( wp_unslash( $_POST['thaaniyamhub_cashfree_payout_client_id'] ?? '' ) );
                 $env       = sanitize_text_field( wp_unslash( $_POST['thaaniyamhub_cashfree_payout_env'] ?? 'sandbox' ) );
                 delete_transient( 'thaaniyamhub_cf_payout_token_' . md5( $client_id . '_' . $env ) );
+                $pub_key = trim( (string) wp_unslash( $_POST['thaaniyamhub_cashfree_payout_public_key'] ?? '' ) );
+                if ( ! empty( $pub_key ) ) {
+                    delete_transient( 'thaaniyamhub_cf_payout_token_' . md5( $client_id . '_' . $env . '_' . md5( $pub_key ) ) );
+                }
             }
+        }
+
+        // Custom save handling for Cashfree Public Key to preserve raw PEM format without HTML entity escaping
+        if ( isset( $_POST['thaaniyamhub_cashfree_payout_public_key'] ) ) {
+            $raw_pubkey = trim( (string) wp_unslash( $_POST['thaaniyamhub_cashfree_payout_public_key'] ) );
+            update_option( 'thaaniyamhub_cashfree_payout_public_key', $raw_pubkey );
+            unset( $_POST['thaaniyamhub_cashfree_payout_public_key'] );
         }
 
         // Custom save handling for Zone 0 rules to avoid WooCommerce's default wp_kses_post escaping '=>' to '=&gt;'
@@ -631,7 +651,7 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
 
         // Filter out manually saved settings so WooCommerce doesn't overwrite them or try to save raw password fields
         foreach ( $settings as $key => $setting ) {
-            if ( isset( $setting['id'] ) && in_array( $setting['id'], [ 'thaaniyamhub_zone_0_rules', 'thaaniyamhub_shiprocket_api_password_raw' ], true ) ) {
+            if ( isset( $setting['id'] ) && in_array( $setting['id'], [ 'thaaniyamhub_zone_0_rules', 'thaaniyamhub_shiprocket_api_password_raw', 'thaaniyamhub_cashfree_payout_public_key' ], true ) ) {
                 unset( $settings[ $key ] );
             }
         }
@@ -699,6 +719,7 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
                         var clientId     = $('#thaaniyamhub_cashfree_payout_client_id').val();
                         var clientSecret = $('#thaaniyamhub_cashfree_payout_client_secret').val();
                         var env          = $('#thaaniyamhub_cashfree_payout_env').val();
+                        var publicKey    = $('#thaaniyamhub_cashfree_payout_public_key').val();
 
                         $.ajax({
                             url: ajaxurl,
@@ -708,7 +729,8 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
                                 nonce: '<?php echo wp_create_nonce( 'thaaniyamhub_cf_balance_nonce' ); ?>',
                                 client_id: clientId,
                                 client_secret: clientSecret,
-                                env: env
+                                env: env,
+                                public_key: publicKey
                             },
                             success: function(response) {
                                 $icon.removeClass('spin');
@@ -802,9 +824,11 @@ class ThaaniyamHub_Settings extends WC_Settings_Page {
         $client_secret = sanitize_text_field( wp_unslash( $_POST['client_secret'] ?? '' ) );
         $env           = sanitize_text_field( wp_unslash( $_POST['env'] ?? '' ) );
 
+        $public_key = wp_unslash( $_POST['public_key'] ?? '' );
+
         $api = ThaaniyamHub_Cashfree_Payout_API::get_instance();
         
-        $res = $api->get_balance( $client_id, $client_secret, $env );
+        $res = $api->get_balance( $client_id, $client_secret, $env, $public_key, true );
         if ( is_wp_error( $res ) ) {
             wp_send_json_error( [ 'message' => $res->get_error_message() ] );
         }
