@@ -58,10 +58,128 @@ if ( ! class_exists( 'WPCleverWoosb_Helper' ) ) {
 					$decimals = (int) apply_filters( 'woosb_price_decimals', wc_get_price_decimals() );
 				}
 
-				$rounded_price = round( $price, $decimals );
+				$rounded_price = self::round_by_mode( $price, $decimals );
 			}
 
 			return (float) apply_filters( 'woosb_rounded_price', $rounded_price, $price );
+		}
+
+		/**
+		 * Get the rounding mode for prices: round, floor or ceil. The same mode is used in JS (woosb_vars.round_mode).
+		 */
+		public static function get_round_mode(): string {
+			$mode = (string) apply_filters( 'woosb_round_mode', 'round' );
+
+			return in_array( $mode, [ 'round', 'floor', 'ceil' ], true ) ? $mode : 'round';
+		}
+
+		/**
+		 * Number of decimals used when rounding prices. The same value is used in JS (woosb_vars.round_decimals).
+		 */
+		public static function get_round_decimals(): int {
+			return (int) apply_filters( 'woosb_price_decimals', wc_get_price_decimals() );
+		}
+
+		/**
+		 * Whether percentage discounts are rounded on the displayed price (the same way as JS) instead of the raw price.
+		 */
+		public static function is_round_display_price(): bool {
+			return (bool) apply_filters( 'woosb_round_display_price', false );
+		}
+
+		/**
+		 * Number of decimals of the discount amount converted from a percentage discount, -1 when disabled.
+		 * Enable it via the filter woosb_discount_decimals (e.g. return 0 to get a whole-number discount).
+		 * The same value is used in JS (woosb_vars.discount_decimals).
+		 */
+		public static function get_discount_decimals(): int {
+			$decimals = apply_filters( 'woosb_discount_decimals', null );
+
+			return ( $decimals === null || $decimals === false || $decimals === '' ) ? - 1 : max( 0, (int) $decimals );
+		}
+
+		/**
+		 * Whether the percentage discount is converted to a rounded discount amount for the whole bundle.
+		 */
+		public static function is_round_discount(): bool {
+			return self::get_discount_decimals() >= 0;
+		}
+
+		/**
+		 * Rounding mode of the discount amount: round, floor or ceil. The same mode is used in JS (woosb_vars.discount_round_mode).
+		 */
+		public static function get_discount_round_mode(): string {
+			$mode = (string) apply_filters( 'woosb_discount_round_mode', 'round' );
+
+			return in_array( $mode, [ 'round', 'floor', 'ceil' ], true ) ? $mode : 'round';
+		}
+
+		/**
+		 * Round the discount amount of the whole bundle (converted from the percentage discount).
+		 * The prices of the bundled products are not rounded, only the discount is.
+		 */
+		public static function round_discount( $amount ) {
+			$decimals = self::get_discount_decimals();
+
+			if ( $decimals < 0 ) {
+				return (float) $amount;
+			}
+
+			return (float) self::round_by_mode( (float) $amount, $decimals, self::get_discount_round_mode() );
+		}
+
+		public static function round_by_mode( $price, $decimals, $mode = null ) {
+			$mode = $mode ?: self::get_round_mode();
+
+			if ( $mode === 'round' ) {
+				return round( $price, $decimals );
+			}
+
+			$factor = pow( 10, $decimals );
+			// round first to remove float noise (e.g. 90.00000000000001) before floor/ceil
+			$scaled = round( $price * $factor, 6 );
+
+			return ( $mode === 'floor' ? floor( $scaled ) : ceil( $scaled ) ) / $factor;
+		}
+
+		/**
+		 * Get the unit price of a bundled product after applying the percentage discount.
+		 *
+		 * By default the raw price is rounded. When the filter woosb_round_display_price is enabled, the displayed
+		 * price (including/excluding tax) is rounded instead, then converted back to the raw price, so the price
+		 * shown to the customer is always rounded the same way as in JS.
+		 *
+		 * @param WC_Product $product Bundled product.
+		 * @param float|string $price Raw unit price.
+		 * @param float|string $percentage Discount percentage.
+		 * @param bool|null $incl_tax Display including tax, null to use the shop setting.
+		 *
+		 * @return float
+		 */
+		public static function get_discounted_price( $product, $price, $percentage, $incl_tax = null ) {
+			$price      = (float) $price;
+			$percentage = (float) $percentage;
+			$discounted = $price * ( 100 - $percentage ) / 100;
+
+			if ( ! $percentage || $price <= 0 || ! self::is_round_display_price() || ! wc_tax_enabled() ) {
+				return self::round_price( $discounted );
+			}
+
+			$args = [ 'price' => $price, 'qty' => 1 ];
+
+			if ( $incl_tax === null ) {
+				$display = (float) wc_get_price_to_display( $product, $args );
+			} elseif ( $incl_tax ) {
+				$display = (float) wc_get_price_including_tax( $product, $args );
+			} else {
+				$display = (float) wc_get_price_excluding_tax( $product, $args );
+			}
+
+			if ( $display <= 0 ) {
+				return self::round_price( $discounted );
+			}
+
+			return self::round_price( $display * ( 100 - $percentage ) / 100 ) / ( $display / $price );
 		}
 
 		public static function get_price( $product, $min_or_max = 'min', $for_display = false ) {
@@ -90,6 +208,27 @@ if ( ! class_exists( 'WPCleverWoosb_Helper' ) ) {
 			return apply_filters( 'woosb_get_price', (float) $price, $product, $min_or_max );
 		}
 
+		/**
+		 * Get the displayed price (line total) of a bundled product after applying the percentage discount.
+		 * Used to calculate the "From"/min/max prices, so they are rounded exactly like the cart and JS.
+		 *
+		 * @param WC_Product $product Bundled product.
+		 * @param float|string $percentage Discount percentage (0 for none).
+		 * @param float|int|string $qty Quantity.
+		 * @param string $min_or_max Min or max price (variable products).
+		 *
+		 * @return float
+		 */
+		public static function get_discounted_price_to_display( $product, $percentage = 0, $qty = 1, $min_or_max = 'min' ) {
+			$price = self::get_price( $product, $min_or_max );
+
+			if ( (float) $percentage ) {
+				$price = self::get_discounted_price( $product, $price, $percentage );
+			}
+
+			return self::get_price_to_display( $product, [ 'price' => $price, 'qty' => $qty ] );
+		}
+
 		public static function get_price_to_display( $product, $qty = 1, $min_or_max = 'min' ) {
 			if ( is_array( $qty ) ) {
 				$qty = array_merge( [ 'price' => self::get_price( $product, $min_or_max ), 'qty' => 1 ], $qty );
@@ -106,10 +245,135 @@ if ( ! class_exists( 'WPCleverWoosb_Helper' ) ) {
 			}
 		}
 
+		/**
+		 * Refresh the WooCommerce product meta lookup table of a product.
+		 *
+		 * WooCommerce sorts and filters products by price using this table (min_price/max_price), so it must be refreshed
+		 * every time the stored price (_price) is changed directly via update_post_meta().
+		 *
+		 * @param int $product_id Product ID.
+		 */
+		public static function refresh_lookup_table( $product_id ) {
+			global $wpdb;
+
+			$product_id = absint( $product_id );
+
+			if ( ! $product_id ) {
+				return;
+			}
+
+			try {
+				$data_store = WC_Data_Store::load( 'product' );
+
+				// public API of WooCommerce 10.8+
+				if ( method_exists( $data_store->get_current_class_name(), 'refresh_product_lookup_table' ) ) {
+					$data_store->refresh_product_lookup_table( $product_id );
+
+					return;
+				}
+			} catch ( Throwable $e ) {
+				// fall back to update the price columns directly
+			}
+
+			if ( empty( $wpdb->wc_product_meta_lookup ) ) {
+				return;
+			}
+
+			$price_meta = (array) get_post_meta( $product_id, '_price', false );
+			$price      = wc_format_decimal( get_post_meta( $product_id, '_price', true ) );
+			$sale_price = wc_format_decimal( get_post_meta( $product_id, '_sale_price', true ) );
+
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->wc_product_meta_lookup,
+				[
+					'min_price' => empty( $price_meta ) ? null : reset( $price_meta ),
+					'max_price' => empty( $price_meta ) ? null : end( $price_meta ),
+					'onsale'    => ( $sale_price && $price === $sale_price ) ? 1 : 0,
+				],
+				[ 'product_id' => $product_id ]
+			);
+
+			wp_cache_delete( 'lookup_table', 'object_' . $product_id );
+		}
+
 		public static function set_price( $product, $price = 0 ) {
 			$product->set_regular_price( $price );
 			$product->set_sale_price( $price );
 			$product->set_price( $price );
+		}
+
+		/**
+		 * Calculate the tax-agnostic (stored) sale price of an auto-priced bundle.
+		 *
+		 * The fixed discount amount is entered as a displayed price (the same way it is applied in the product page and the cart),
+		 * so it is applied on the displayed (shop tax display) line totals, allocated proportionally, then converted back
+		 * to the raw price basis used by WooCommerce (tax-exclusive when prices are entered excluding tax).
+		 *
+		 * @param array<int|string, array{product: WC_Product, qty: float|int|string}> $lines Bundled lines.
+		 * @param float|string $discount_amount Fixed discount amount (displayed price).
+		 * @param float|string $discount_percentage Discount percentage.
+		 *
+		 * @return float
+		 */
+		public static function calculate_sale_price( $lines, $discount_amount = 0, $discount_percentage = 0 ) {
+			$discount_amount     = (float) $discount_amount;
+			$discount_percentage = (float) $discount_percentage;
+			$raw_lines           = [];
+			$display_lines       = [];
+			// the percentage discount is converted to a rounded discount amount of the whole bundle
+			$round_discount = $discount_percentage > 0 && $discount_amount <= 0 && self::is_round_discount();
+
+			foreach ( $lines as $key => $line ) {
+				$_product = $line['product'] ?? null;
+
+				if ( ! $_product ) {
+					continue;
+				}
+
+				$_qty  = (float) ( $line['qty'] ?? 1 );
+				$_line = self::get_price( $_product ) * $_qty;
+
+				if ( $discount_percentage && ! $round_discount ) {
+					if ( self::is_round_display_price() ) {
+						$_line = self::get_discounted_price( $_product, self::get_price( $_product ), $discount_percentage ) * $_qty;
+					} else {
+						$_line = self::round_price( $_line * ( 100 - $discount_percentage ) / 100 );
+					}
+				}
+
+				$raw_lines[ $key ] = $_line;
+
+				if ( $discount_amount > 0 || $round_discount ) {
+					$display_lines[ $key ] = (float) wc_get_price_to_display( $_product, [
+						'price' => $_qty > 0 ? ( $_line / $_qty ) : 0,
+						'qty'   => $_qty,
+					] );
+				}
+			}
+
+			if ( $round_discount ) {
+				$discount_amount = self::round_discount( array_sum( $display_lines ) * $discount_percentage / 100 );
+			}
+
+			if ( $discount_amount <= 0 ) {
+				return (float) array_sum( $raw_lines );
+			}
+
+			$allocations = self::allocate_discount_proportionally( $discount_amount, $display_lines );
+			$sale_price  = 0.0;
+
+			foreach ( $raw_lines as $key => $_line ) {
+				$_display = $display_lines[ $key ] ?? 0.0;
+
+				if ( $_line > 0 && $_display > 0 ) {
+					// Convert the discounted displayed amount back to the raw price basis
+					$sale_price += max( 0.0, $_display - ( $allocations[ $key ] ?? 0.0 ) ) / ( $_display / $_line );
+				} else {
+					$sale_price += max( 0.0, $_line - ( $allocations[ $key ] ?? 0.0 ) );
+				}
+			}
+
+			return (float) self::round_price( $sale_price );
 		}
 
 		/**

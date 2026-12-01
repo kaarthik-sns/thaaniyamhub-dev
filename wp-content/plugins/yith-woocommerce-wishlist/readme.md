@@ -151,10 +151,9 @@ Yes, of course you can. To avoid Wishlist page to show product prices, you can h
 
 ## Changelog
 
-### 4.19.1 - Released on 19 October 2026 =
+### 4.21.1 - Released on 24 November 2026 =
 
-* Update: YITH plugin framework
-* Dev: use specific selectors for prettyPhoto to prevent potential XSS vulnerabilities
+* Fix: prevent potential XSS through prettyPhoto popup links
 
 ## Support
 

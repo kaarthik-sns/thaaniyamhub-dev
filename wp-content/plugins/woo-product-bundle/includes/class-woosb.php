@@ -7,6 +7,9 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
         protected static $instance = null;
         protected $helper = null;
 
+        // True only while WooCommerce is re-adding the items of a previous order ("Order again")
+        protected $is_order_again = false;
+
         public static function instance() {
             if ( is_null( self::$instance ) ) {
                 self::$instance = new self();
@@ -65,7 +68,7 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
             // Add to cart
             add_filter( 'woocommerce_add_to_cart_sold_individually_found_in_cart', [ $this, 'found_in_cart' ], 10, 2 );
-            add_filter( 'woocommerce_add_to_cart_validation', [ $this, 'add_to_cart_validation' ], 10, 3 );
+            add_filter( 'woocommerce_add_to_cart_validation', [ $this, 'add_to_cart_validation' ], 10, 6 );
             add_filter( 'woocommerce_add_cart_item_data', [ $this, 'add_cart_item_data' ], 10, 2 );
             add_action( 'woocommerce_add_to_cart', [ $this, 'add_to_cart' ], 10, 6 );
             add_filter( 'woocommerce_get_cart_item_from_session', [ $this, 'get_cart_item_from_session' ], 10, 2 );
@@ -134,6 +137,7 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
             // Order again
             add_filter( 'woocommerce_order_again_cart_item_data', [ $this, 'order_again_cart_item_data' ], 10, 2 );
+            add_action( 'woocommerce_ordered_again', [ $this, 'ordered_again' ] );
             add_action( 'woocommerce_cart_loaded_from_session', [ $this, 'cart_loaded_from_session' ] );
 
             // Coupons
@@ -183,6 +187,10 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                             'currency_symbol'             => get_woocommerce_currency_symbol(),
                             'trim_zeros'                  => apply_filters( 'woosb_price_trim_zeros', apply_filters( 'woocommerce_price_trim_zeros', false ) ),
                             'round_price'                 => apply_filters( 'woosb_round_price', ! apply_filters( 'woosb_ignore_round_price', false ) ),
+                            'round_mode'                  => WPCleverWoosb_Helper::get_round_mode(),
+                            'round_decimals'              => WPCleverWoosb_Helper::get_round_decimals(),
+                            'discount_decimals'           => WPCleverWoosb_Helper::get_discount_decimals(),
+                            'discount_round_mode'         => WPCleverWoosb_Helper::get_discount_round_mode(),
                             'recalc_price'                => apply_filters( 'woosb_recalc_price', false ),
                             'change_image'                => $this->helper->get_setting( 'change_image', 'yes' ),
                             'bundled_price'               => $this->helper->get_setting( 'bundled_price', 'price' ),
@@ -361,8 +369,120 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
             return $found_in_cart;
         }
 
-        function add_to_cart_validation( $passed, $product_id, $qty ) {
-            if ( ! apply_filters( 'woosb_add_to_cart_validation', true ) || isset( $_REQUEST['order_again'] ) ) {
+        /**
+         * Check whether the bundled items still match the current configuration of the bundle.
+         * Used for bundles restored from the cart session (e.g. persistent cart) and for "Order again".
+         *
+         * - Required (non-optional) items must be present with the same quantity.
+         * - Every submitted item must exist in the current configuration (a removed product makes the bundle outdated).
+         * - Optional items must keep their quantity within the current min/max.
+         *
+         * @param WC_Product_Woosb|false $bundle The bundle with its current configuration.
+         * @param string|array $ids The bundled items saved in the cart or in the old order.
+         *
+         * @return bool
+         */
+        function is_bundle_composition_valid( $bundle, $ids ) {
+            if ( ! $bundle || ! is_a( $bundle, 'WC_Product_Woosb' ) ) {
+                return true;
+            }
+
+            $map = static function ( $id ) {
+                // translated products (WPML) are compared by their ID in the current language
+                return (int) apply_filters( 'wpml_object_id', (int) $id, get_post_type( (int) $id ) ?: 'product', true );
+            };
+
+            // current configuration, always rebuilt from the saved meta
+            $current_bundle = clone $bundle;
+            $current_bundle->build_items();
+            $current = array_filter( (array) $current_bundle->get_items(), static function ( $item ) {
+                return ! empty( $item['id'] );
+            } );
+
+            // items saved in the cart or in the old order
+            $submitted_bundle = clone $bundle;
+            $submitted_bundle->build_items( $ids );
+            $submitted = array_filter( (array) $submitted_bundle->get_items(), static function ( $item ) {
+                return ! empty( $item['id'] );
+            } );
+
+            $valid = ! empty( $submitted );
+            $used  = [];
+
+            if ( $valid ) {
+                foreach ( $submitted as $key => $item ) {
+                    $_id      = $map( $item['id'] );
+                    $_product = wc_get_product( $item['id'] );
+                    $_parent  = ( $_product && $_product->is_type( 'variation' ) ) ? $map( $_product->get_parent_id() ) : 0;
+                    $match    = null;
+
+                    // prefer the item with the same key, then any unused item with the same product
+                    $candidates = isset( $current[ $key ] ) ? array_merge( [ $key ], array_keys( $current ) ) : array_keys( $current );
+
+                    foreach ( $candidates as $current_key ) {
+                        if ( isset( $used[ $current_key ] ) ) {
+                            continue;
+                        }
+
+                        $current_id = $map( $current[ $current_key ]['id'] );
+
+                        if ( $current_id === $_id || ( $_parent && $current_id === $_parent ) ) {
+                            $match = $current_key;
+                            break;
+                        }
+                    }
+
+                    if ( $match === null ) {
+                        $valid = false;
+                        break;
+                    }
+
+                    $used[ $match ] = true;
+                    $_qty           = (float) $item['qty'];
+
+                    if ( ! empty( $current[ $match ]['optional'] ) ) {
+                        $_min = ! empty( $current[ $match ]['min'] ) ? (float) $current[ $match ]['min'] : 0;
+                        $_max = ! empty( $current[ $match ]['max'] ) ? (float) $current[ $match ]['max'] : 10000;
+
+                        if ( $_qty < $_min || $_qty > $_max ) {
+                            $valid = false;
+                            break;
+                        }
+                    } elseif ( abs( $_qty - (float) $current[ $match ]['qty'] ) > 0.000001 ) {
+                        $valid = false;
+                        break;
+                    }
+                }
+            }
+
+            if ( $valid ) {
+                // all required items must be present
+                foreach ( $current as $current_key => $item ) {
+                    if ( empty( $item['optional'] ) && ! isset( $used[ $current_key ] ) ) {
+                        $valid = false;
+                        break;
+                    }
+                }
+            }
+
+            return (bool) apply_filters( 'woosb_is_bundle_composition_valid', $valid, $bundle, $ids );
+        }
+
+        function add_to_cart_validation( $passed, $product_id, $qty, $variation_id = 0, $variations = [], $cart_item_data = [] ) {
+            if ( ! apply_filters( 'woosb_add_to_cart_validation', true ) ) {
+                return $passed;
+            }
+
+            // Never trust the "order_again" request parameter, it can be sent by anyone. Only skip when WooCommerce is really re-adding an old order.
+            if ( $this->is_order_again ) {
+                // the old order may contain an outdated composition, make sure it still matches the current bundle
+                if ( ! empty( $cart_item_data['woosb_ids'] ) && ( $order_again_product = wc_get_product( $product_id ) ) && is_a( $order_again_product, 'WC_Product_Woosb' ) && ! $this->is_bundle_composition_valid( $order_again_product, $cart_item_data['woosb_ids'] ) ) {
+                    /* translators: bundle name */
+                    wc_add_notice( sprintf( esc_html__( '"%s" cannot be ordered again because the bundle has been changed.', 'woo-product-bundle' ), esc_html( $order_again_product->get_name() ) ), 'error' );
+
+                    return false;
+                }
+
                 return $passed;
             }
 
@@ -375,9 +495,20 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                 $ori_items = $product->get_items();
                 $ori_ids   = array_filter( array_column( $ori_items, 'id' ) );
 
+                // validate the same request source that add_cart_item_data() reads, otherwise it can be used to bypass the validation
+                $submitted_ids  = null;
+                $custom_request = apply_filters( 'woosb_custom_request_data', 'data' );
+
+                if ( ! empty( $custom_request ) && ! empty( $_REQUEST[ $custom_request ]['woosb_ids'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                    $submitted_ids = $this->helper->clean_ids( wp_unslash( $_REQUEST[ $custom_request ]['woosb_ids'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                }
+
                 if ( isset( $_REQUEST['woosb_ids'] ) ) {
-                    $ids = $this->helper->clean_ids( wp_unslash( $_REQUEST['woosb_ids'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                    $product->build_items( $ids );
+                    $submitted_ids = $this->helper->clean_ids( wp_unslash( $_REQUEST['woosb_ids'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                }
+
+                if ( $submitted_ids !== null ) {
+                    $product->build_items( $submitted_ids );
                 }
 
                 if ( ( $items = $product->get_items() ) && ! empty( $items ) ) {
@@ -443,7 +574,8 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                             $_min = ! empty( $ori_items[ $key ]['min'] ) ? (float) $ori_items[ $key ]['min'] : 0;
                             $_max = ! empty( $ori_items[ $key ]['max'] ) ? (float) $ori_items[ $key ]['max'] : 10000;
 
-                            if ( $_qty < $_min || $_qty > $_max ) {
+                            // wc_stock_amount() keeps decimals only when decimal quantities are enabled (e.g. by WPC Product Quantity)
+                            if ( (float) wc_stock_amount( $_qty ) !== (float) $_qty || $_qty < $_min || $_qty > $_max ) {
                                 wc_add_notice( esc_html__( 'You cannot add this bundle to the cart.', 'woo-product-bundle' ), 'error' );
 
                                 return false;
@@ -505,6 +637,13 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                         $purchasable ++;
                     }
 
+                    // a bundle must contain at least one bundled product with a quantity greater than 0
+                    if ( $count <= 0 ) {
+                        wc_add_notice( esc_html__( 'You cannot add this bundle to the cart.', 'woo-product-bundle' ), 'error' );
+
+                        return false;
+                    }
+
                     if ( ! $purchasable || ( $purchasable > count( $ori_ids ) ) ) {
                         wc_add_notice( esc_html__( 'You cannot add this bundle to the cart.', 'woo-product-bundle' ), 'error' );
 
@@ -544,7 +683,11 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                         if ( $discount_amount = $product->get_discount_amount() ) {
                             $total -= $discount_amount;
                         } elseif ( $discount_percentage = $product->get_discount_percentage() ) {
-                            $total = $total * ( 100 - $discount_percentage ) / 100;
+                            if ( WPCleverWoosb_Helper::is_round_discount() ) {
+                                $total -= WPCleverWoosb_Helper::round_discount( $total * $discount_percentage / 100 );
+                            } else {
+                                $total = $total * ( 100 - $discount_percentage ) / 100;
+                            }
                         }
 
                         if ( $total_min > 0 && $total < $total_min ) {
@@ -690,6 +833,8 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
             if ( is_array( $items ) && ( count( $items ) > 0 ) ) {
                 do_action( 'woosb_before_add_to_cart_items', $items, $cart_item_key, $product_id, $quantity );
 
+                $added_count = 0;
+
                 foreach ( $items as $item ) {
                     $_id           = $item['id'];
                     $_qty          = $item['qty'];
@@ -754,6 +899,11 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
                     do_action( 'woosb_after_add_to_cart_item', $_key, $item, $cart_item_key, $product_id, $quantity, $_data );
 
+                    if ( ! empty( $_key ) ) {
+                        // count every bundled product that has been added, even if another process (e.g. WPML cart sync) has already linked its key to the parent
+                        $added_count ++;
+                    }
+
                     if ( empty( $_key ) ) {
                         if ( ! $exclude_unpurchasable ) {
                             // can't add the bundled product
@@ -776,6 +926,14 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                         WC()->cart->cart_contents[ $cart_item_key ]['woosb_keys'][] = $_key;
                     }
                 } // end foreach
+
+                // a bundle without any bundled products (e.g. all quantities are 0) must not stay in the cart
+                if ( ! $added_count && isset( WC()->cart->cart_contents[ $cart_item_key ] ) && apply_filters( 'woosb_remove_empty_bundle', true, $cart_item_key ) ) {
+                    WC()->cart->remove_cart_item( $cart_item_key );
+                    wc_add_notice( esc_html__( 'You cannot add this bundle to the cart.', 'woo-product-bundle' ), 'error' );
+
+                    return;
+                }
 
                 do_action( 'woosb_after_add_to_cart_items', $items, $cart_item_key, $product_id, $quantity );
             }
@@ -971,6 +1129,8 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                     $child_display_line_totals = [];
                     $child_tax_factors         = [];
                     $display_incl_tax          = ! is_null( WC()->cart ) ? WC()->cart->display_prices_including_tax() : ( get_option( 'woocommerce_tax_display_cart' ) === 'incl' );
+                    $round_discount = WPCleverWoosb_Helper::is_round_discount(); // percentage discount => rounded discount amount of the whole bundle
+                    $pct_discount   = 0.0;
 
                     foreach ( $child_keys as $child_key ) {
                         $child_item = $cart_contents[ $child_key ];
@@ -979,11 +1139,12 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
                         // Apply percentage discount
                         $child_discount = isset( $child_item['woosb_discount'] ) ? (float) $child_item['woosb_discount'] : (float) ( $parent_item['woosb_discount'] ?? 0 );
-                        if ( ! empty( $child_discount ) ) {
-                            $_price *= ( 100 - $child_discount ) / 100;
+                        if ( ! empty( $child_discount ) && ! $round_discount ) {
+                            // Round on the displayed price (when enabled) so the final price is the same as the frontend
+                            $_price = $this->helper->get_discounted_price( $_product, $_price, $child_discount, $display_incl_tax );
+                        } else {
+                            $_price = $this->helper->round_price( $_price );
                         }
-
-                        $_price = $this->helper->round_price( $_price );
                         $_price = apply_filters( 'woosb_item_price_add_to_cart', $_price, $child_item );
                         $_price = apply_filters( 'woosb_item_price_before_set', $_price, $child_item );
 
@@ -1006,10 +1167,17 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                         $child_unit_prices[ $child_key ]         = $_price;
                         $child_tax_factors[ $child_key ]         = $tax_factor;
                         $child_display_line_totals[ $child_key ] = $_display_price * $child_qty_in_bundle;
+                    
+                    if ( $round_discount && ! empty( $child_discount ) ) {
+                        $pct_discount += $child_display_line_totals[ $child_key ] * (float) $child_discount / 100;
+                    }
                     }
 
                     // 2. Proportionally allocate fixed discount amount across children on display price using Largest Remainder Method
                     $discount_amount = apply_filters( 'woosb_cart_item_discount_amount', (float) ( $parent_item['woosb_discount_amount'] ?? 0 ), $parent_item );
+                    if ( $round_discount && $pct_discount > 0 ) {
+                        $discount_amount += WPCleverWoosb_Helper::round_discount( $pct_discount );
+                    }
                     $allocations     = [];
 
                     if ( $discount_amount > 0 && ! empty( $child_display_line_totals ) ) {
@@ -1520,6 +1688,7 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                 if ( ! $product->is_fixed_price() && ! apply_filters( 'woosb_ignore_get_price_html', false ) ) {
                     $discount_amount     = $product->get_discount_amount();
                     $discount_percentage = $product->get_discount_percentage();
+                    $round_discount      = $discount_percentage && WPCleverWoosb_Helper::is_round_discount(); // rounded discount amount of the whole bundle
 
                     if ( $product->has_optional() ) {
                         if ( $price_format === 'min_only' || $price_format === 'from_min' ) {
@@ -1533,7 +1702,8 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                                     if ( $exclude_unpurchasable && ! $_unpurchasable ) {
                                         $items[ $k ]['price'] = 0;
                                     } else {
-                                        $items[ $k ]['price'] = $this->helper->get_price_to_display( $_product );
+                                        // unit price (displayed) with the percentage discount applied per item, same as the cart and JS
+                                        $items[ $k ]['price'] = $this->helper->get_discounted_price_to_display( $_product, $round_discount ? 0 : $discount_percentage );
                                     }
 
                                     if ( ! empty( $item['optional'] ) && ! $_unpurchasable ) {
@@ -1556,22 +1726,12 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                                         $total_min += (float) $item['price'] * (float) $item['qty'];
                                         $total_qty += (float) $item['qty'];
                                     }
-
-                                    if ( ! $discount_amount && $discount_percentage ) {
-                                        $total_min *= ( 100 - (float) $discount_percentage ) / 100;
-                                        $total_min = $this->helper->round_price( $total_min );
-                                    }
                                 }
                             }
 
                             // min whole
                             $min_whole = (float) ( $product->get_meta( 'woosb_limit_whole_min' ) ?: 1 );
                             $min_price = (float) ( ! empty( $items_optional ) ? min( array_column( $items_optional, 'price' ) ) : 0 );
-
-                            if ( ! $discount_amount && $discount_percentage ) {
-                                $min_price *= ( 100 - (float) $discount_percentage ) / 100;
-                                $min_price = $this->helper->round_price( $min_price );
-                            }
 
                             if ( $total_qty > 0 ) {
                                 // has min each
@@ -1585,6 +1745,8 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                             // discount
                             if ( $discount_amount ) {
                                 $total_min -= (float) $discount_amount;
+                            } elseif ( $round_discount ) {
+                                $total_min -= WPCleverWoosb_Helper::round_discount( $total_min * $discount_percentage / 100 );
                             }
 
                             switch ( $price_format ) {
@@ -1606,17 +1768,18 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                                         continue;
                                     }
 
-                                    $min_price += $this->helper->get_price_to_display( $_product, $item['qty'] );
-                                    $max_price += $this->helper->get_price_to_display( $_product, $item['qty'], 'max' );
+                                    // the percentage discount is applied per item (and rounded), same as the cart and JS
+                                    $min_price += $this->helper->get_discounted_price_to_display( $_product, $round_discount ? 0 : $discount_percentage, $item['qty'] );
+                                    $max_price += $this->helper->get_discounted_price_to_display( $_product, $round_discount ? 0 : $discount_percentage, $item['qty'], 'max' );
                                 }
                             }
 
                             if ( $discount_amount ) {
                                 $min_price -= (float) $discount_amount;
                                 $max_price -= (float) $discount_amount;
-                            } elseif ( $discount_percentage ) {
-                                $min_price *= (float) ( 100 - $discount_percentage ) / 100;
-                                $max_price *= (float) ( 100 - $discount_percentage ) / 100;
+                            } elseif ( $round_discount ) {
+                                $min_price -= WPCleverWoosb_Helper::round_discount( $min_price * $discount_percentage / 100 );
+                                $max_price -= WPCleverWoosb_Helper::round_discount( $max_price * $discount_percentage / 100 );
                             }
 
                             switch ( $price_format ) {
@@ -1634,6 +1797,7 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                     } else {
                         // auto calculated price
                         $price_regular = $price_sale = $price = 0;
+                        $round_discount = $discount_percentage && WPCleverWoosb_Helper::is_round_discount(); // rounded discount amount of the whole bundle
 
                         foreach ( $items as $item ) {
                             if ( $_product = wc_get_product( $item['id'] ) ) {
@@ -1643,10 +1807,9 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
                                 $_price = $this->helper->get_price( $_product );
 
-                                if ( $discount_percentage ) {
+                                if ( $discount_percentage && ! $round_discount ) {
                                     // when haven't discount_amount, apply the discount percentage
-                                    $_price *= ( 100 - (float) $discount_percentage ) / 100;
-                                    $_price = $this->helper->round_price( $_price );
+                                    $_price = $this->helper->get_discounted_price( $_product, $_price, $discount_percentage );
                                 }
 
                                 $_price        = apply_filters( 'woosb_item_price_add_to_cart', $_price, $_product );
@@ -1660,6 +1823,11 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                                         'price' => $_product->get_regular_price()
                                 ] );
                             }
+                        }
+
+                        if ( $round_discount ) {
+                            // the percentage discount is converted to a rounded discount amount
+                            $discount_amount = WPCleverWoosb_Helper::round_discount( $price_sale * $discount_percentage / 100 );
                         }
 
                         if ( $discount_amount ) {
@@ -1694,7 +1862,14 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
             return apply_filters( 'woosb_get_price_html', $price_html, $product );
         }
 
+        function ordered_again() {
+            $this->is_order_again = false;
+        }
+
         function order_again_cart_item_data( $data, $item ) {
+            // WooCommerce runs this filter right before validating and adding each item of the old order
+            $this->is_order_again = true;
+
             if ( $ids = $item->get_meta( '_woosb_ids' ) ) {
                 $data['woosb_order_again'] = 'yes';
                 $data['woosb_ids']         = $ids;
@@ -1709,6 +1884,25 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
         }
 
         function cart_loaded_from_session( $cart ) {
+            // remove bundles whose composition has been changed since they were added (e.g. restored persistent cart)
+            if ( apply_filters( 'woosb_validate_bundles_from_session', true ) ) {
+                foreach ( $cart->cart_contents as $cart_item_key => $cart_item ) {
+                    if ( empty( $cart_item['woosb_ids'] ) || ! $this->helper->is_bundle_parent( $cart_item ) ) {
+                        continue;
+                    }
+
+                    $bundle = wc_get_product( $cart_item['product_id'] );
+
+                    if ( $bundle && is_a( $bundle, 'WC_Product_Woosb' ) && ! $this->is_bundle_composition_valid( $bundle, $cart_item['woosb_ids'] ) ) {
+                        // the bundled products are removed together with the bundle (see cart_item_removed)
+                        WC()->cart->remove_cart_item( $cart_item_key );
+
+                        /* translators: bundle name */
+                        wc_add_notice( sprintf( esc_html__( '"%s" has been removed from your cart because the bundle has since been modified.', 'woo-product-bundle' ), esc_html( $bundle->get_name() ) ), 'notice' );
+                    }
+                }
+            }
+
             foreach ( $cart->cart_contents as $cart_item_key => $cart_item ) {
                 // remove orphaned products
                 if ( $this->helper->is_bundle_child( $cart_item ) ) {
@@ -1907,9 +2101,9 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
             $sale_price          = '';
 
             if ( $discount_amount || $discount_percentage ) {
-                $sale_price_calc = 0.0;
+                $lines = [];
 
-                foreach ( $items as $item ) {
+                foreach ( $items as $key => $item ) {
                     if ( empty( $item['id'] ) ) {
                         continue;
                     }
@@ -1920,16 +2114,12 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                         continue;
                     }
 
-                    $_price = (float) $this->helper->get_price( $_product ) * (float) $item['qty'];
-
-                    if ( $discount_percentage ) {
-                        $sale_price_calc += $this->helper->round_price( $_price * ( 100 - $discount_percentage ) / 100 );
-                    } else {
-                        $sale_price_calc += $_price;
-                    }
+                    $lines[ $key ] = [ 'product' => $_product, 'qty' => $item['qty'] ];
                 }
 
-                $sale_price = $discount_amount ? ( $sale_price_calc - $discount_amount ) : $sale_price_calc;
+                // The fixed discount amount is applied on the displayed price (same as the product page and the cart),
+                // then converted back to the raw price basis (tax-exclusive when prices are entered excluding tax)
+                $sale_price = $this->helper->calculate_sale_price( $lines, $discount_amount, $discount_percentage );
             }
 
             // Determine the active price (sale price takes priority if available)
@@ -1947,6 +2137,9 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
 
             // Clear the WooCommerce product cache so the updated meta is reflected immediately
             wc_delete_product_transients( $bundle_id );
+
+            // Keep the lookup table in sync, WooCommerce sorts/filters products by price (e.g. category page) using this table
+            $this->helper->refresh_lookup_table( $bundle_id );
 
             do_action( 'woosb_after_update_bundle_price', $bundle_id, $regular_price, $sale_price, $price );
         }
@@ -2265,10 +2458,9 @@ if ( ! class_exists( 'WPCleverWoosb' ) && class_exists( 'WC_Product' ) ) {
                     $ori_price = (float) $this->helper->round_price( $product->get_price() );
                     $get_price = (float) $this->helper->get_price( $product );
 
-                    if ( ! $fixed_price && $discount_percentage ) {
+                    if ( ! $fixed_price && $discount_percentage && ! WPCleverWoosb_Helper::is_round_discount() ) {
                         $new_price     = true;
-                        $product_price = $get_price * ( 100 - (float) $discount_percentage ) / 100;
-                        $product_price = $this->helper->round_price( $product_price );
+                        $product_price = $this->helper->get_discounted_price( $product, $get_price, $discount_percentage );
                         $product_price = apply_filters( 'woosb_item_price_add_to_cart', $product_price, $item );
                     } else {
                         $new_price     = false;

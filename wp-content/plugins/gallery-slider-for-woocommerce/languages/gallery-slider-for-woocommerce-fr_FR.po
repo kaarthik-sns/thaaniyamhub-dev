@@ -1,0 +1,4007 @@
+# Translation of Reno Product Gallery in French (France)
+# This file is distributed under the same license as the Reno Product Gallery plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Reno Product Gallery (formerly WooGallery) 4.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gallery-slider-for-woocommerce\n"
+"POT-Creation-Date: 2026-11-23T10:40:46+00:00\n"
+"PO-Revision-Date: 2026-11-18 00:00+0000\n"
+"Last-Translator: ShapedPlugin LLC\n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: gallery-slider-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: woo-gallery-slider.php
+msgid "Reno Product Gallery (formerly WooGallery)"
+msgstr "Reno Product Gallery (anciennement WooGallery)"
+
+#. Plugin URI of the plugin
+#: woo-gallery-slider.php
+msgid "https://renoproductgallery.com/?ref=143"
+msgstr "https://renoproductgallery.com/?ref=143"
+
+#. Description of the plugin
+#: woo-gallery-slider.php
+msgid "Reno Product Gallery plugin allows you to insert additional images for each variation to let visitors see different images when product variations are switched. Increase your sales by transforming the WooCommerce default product gallery instantly to a beautiful thumbnail gallery slider on a single product page."
+msgstr "L’extension Reno Product Gallery vous permet d’ajouter des images supplémentaires à chaque variation afin que les visiteurs voient des images différentes lorsqu’ils changent de variation de produit. Augmentez vos ventes en transformant instantanément la galerie produit par défaut de WooCommerce en un superbe diaporama de galerie avec miniatures sur la page produit."
+
+#. Author of the plugin
+#: woo-gallery-slider.php
+msgid "Reno Product Gallery Team, ShapedPlugin LLC"
+msgstr "Équipe Reno Product Gallery, ShapedPlugin LLC"
+
+#. Author URI of the plugin
+#: woo-gallery-slider.php
+msgid "https://renoproductgallery.com/"
+msgstr "https://renoproductgallery.com/"
+
+#: admin/class-woo-gallery-slider-admin.php:109 build/admin/wcgs-dashboard.js:1
+#: src/admin/constants/sections.js:49
+msgid "Product Gallery"
+msgstr "Galerie produit"
+
+#: admin/class-woo-gallery-slider-admin.php:131
+#: admin/class-woo-gallery-slider-admin.php:137
+msgid "Manage Layouts"
+msgstr "Gérer les mises en page"
+
+#: admin/class-woo-gallery-slider-admin.php:132
+#: build/admin/wcgs-dashboard.js:30 build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/perProductLayout/LayoutList.jsx:468
+#: src/admin/pages/wizard/constants.js:18
+msgid "Layout"
+msgstr "Mise en page"
+
+#: admin/class-woo-gallery-slider-admin.php:133
+msgid "Add New"
+msgstr "Ajouter"
+
+#: admin/class-woo-gallery-slider-admin.php:134
+msgid "Add New Layout"
+msgstr "Ajouter une mise en page"
+
+#: admin/class-woo-gallery-slider-admin.php:135
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:317
+msgid "Edit"
+msgstr "Modifier"
+
+#: admin/class-woo-gallery-slider-admin.php:136
+msgid "New Layout"
+msgstr "Nouvelle mise en page"
+
+#: admin/class-woo-gallery-slider-admin.php:138
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:179
+msgid "Search"
+msgstr "Rechercher"
+
+#: admin/class-woo-gallery-slider-admin.php:139
+msgid "No Layout Found"
+msgstr "Aucune mise en page trouvée"
+
+#: admin/class-woo-gallery-slider-admin.php:140
+msgid "No Layout Found in Trash"
+msgstr "Aucune mise en page trouvée dans la corbeille"
+
+#: admin/class-woo-gallery-slider-admin.php:202
+msgid "Reno Product Gallery Video"
+msgstr "Vidéo Reno Product Gallery"
+
+#: admin/class-woo-gallery-slider-admin.php:206
+msgid "Video Link"
+msgstr "Lien de la vidéo"
+
+#. translators: 1: start link and strong tag, 2: close link and strong tag, 3: start link and strong tag.
+#: admin/class-woo-gallery-slider-admin.php:210
+#, php-format
+msgid "To show this video on the %1$sShop page%2$s, %3$sUpgrade to Pro!%2$s"
+msgstr "Pour afficher cette vidéo sur la %1$spage boutique%2$s, %3$spassez à Pro !%2$s"
+
+#: admin/class-woo-gallery-slider-admin.php:330
+#: block/variation-images/build/index.js:6767
+msgid "Variation Image Gallery"
+msgstr "Galerie d’images de variation"
+
+#: admin/class-woo-gallery-slider-admin.php:353
+msgid "Remove all"
+msgstr "Tout retirer"
+
+#: admin/class-woo-gallery-slider-admin.php:354
+msgid "Add Gallery Images"
+msgstr "Ajouter des images à la galerie"
+
+#: admin/class-woo-gallery-slider-admin.php:355
+msgid "Add more"
+msgstr "Ajouter plus"
+
+#: admin/class-woo-gallery-slider-admin.php:356
+#: block/variation-images/build/index.js:6846
+msgid "Edit Gallery"
+msgstr "Modifier la galerie"
+
+#. translators: 1: start link tag, 2: close link tag.
+#: admin/class-woo-gallery-slider-admin.php:362
+#, php-format
+msgid "To add more images & videos, %1$sUpgrade to Pro!%2$s"
+msgstr "Pour ajouter plus d’images et de vidéos, %1$spassez à Pro !%2$s"
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard-api.php:182
+msgid "Gallery cache cleared."
+msgstr "Cache de la galerie vidé."
+
+#. translators: %d: number of deleted cache entries.
+#: admin/dashboard/class-woo-gallery-slider-dashboard-api.php:192
+#, php-format
+msgid "Cleared %d cached entry."
+msgid_plural "Cleared %d cached entries."
+msgstr[0] "%d entrée en cache supprimée."
+msgstr[1] "%d entrées en cache supprimées."
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:128
+msgid "Reno Product Gallery Dashboard"
+msgstr "Tableau de bord Reno Product Gallery"
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:129
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:15
+#: build/admin/wcgs-dashboard.js:16 build/admin/wcgs-dashboard.js:46
+#: build/admin/wcgs-dashboard.js:48 src/admin/constants/tabs.js:11
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:24
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:40
+#: src/admin/pages/globalSettings/SplitView/index.jsx:31
+#: src/admin/pages/settings/ImportExportTab.jsx:14
+#: src/admin/pages/settings/ImportExportTab.jsx:84
+msgid "Global Settings"
+msgstr "Réglages globaux"
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:136
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:137
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:29
+#: build/admin/wcgs-dashboard.js:47 build/admin/wcgs-dashboard.js:55
+#: src/admin/constants/tabs.js:15
+#: src/admin/pages/perProductLayout/LayoutList.jsx:274
+#: src/admin/pages/settings/ImportExportTab.jsx:60
+#: src/admin/pages/wizard/DoneStep.jsx:113
+msgid "Per-Product Layouts"
+msgstr "Mises en page par produit"
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:143
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:144
+#: includes/class-woo-gallery-slider.php:116 build/admin/wcgs-dashboard.js:1
+#: build/admin/wcgs-dashboard.js:52 src/admin/constants/tabs.js:19
+#: src/admin/pages/settings/index.jsx:97
+msgid "Settings"
+msgstr "Réglages"
+
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:152
+#: admin/dashboard/class-woo-gallery-slider-dashboard.php:153
+msgid "Variation Swatches"
+msgstr "Échantillons de variation"
+
+#: admin/dashboard/class-woo-gallery-slider-global-settings-api.php:468
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:259
+msgid "No settings to save."
+msgstr "Aucun réglage à enregistrer."
+
+#: admin/dashboard/class-woo-gallery-slider-global-settings-api.php:478
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:281
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: admin/dashboard/class-woo-gallery-slider-global-settings-api.php:808
+msgid "Original uploaded image"
+msgstr "Image originale téléversée"
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:211
+msgid "The free version includes one per-product layout. Upgrade to Pro to create unlimited per-product layouts."
+msgstr "La version gratuite inclut une mise en page par produit. Passez à Pro pour créer un nombre illimité de mises en page par produit."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:450
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:788
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:1248
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:197
+msgid "Untitled Layout"
+msgstr "Mise en page sans titre"
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:503
+msgid "Layout saved."
+msgstr "Mise en page enregistrée."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:524
+msgid "Layout moved to the trash."
+msgstr "Mise en page déplacée dans la corbeille."
+
+#. translators: %d: number of layouts.
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:552
+#, php-format
+msgid "%d layout moved to the trash."
+msgid_plural "%d layouts moved to the trash."
+msgstr[0] "%d mise en page déplacée dans la corbeille."
+msgstr[1] "%d mises en page déplacées dans la corbeille."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:572
+msgid "Layouts activated."
+msgstr "Mises en page activées."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:573
+msgid "Layouts deactivated."
+msgstr "Mises en page désactivées."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:601
+msgid "Order saved."
+msgstr "Ordre enregistré."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:722
+msgid "Assigned Products"
+msgstr "Produits attribués"
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:904
+msgid "This layout no longer exists."
+msgstr "Cette mise en page n’existe plus."
+
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:1258
+msgid "Just now"
+msgstr "À l’instant"
+
+#. translators: %s: human-readable time difference.
+#: admin/dashboard/class-woo-gallery-slider-layouts-api.php:1261
+#, php-format
+msgid "%s ago"
+msgstr "Il y a %s"
+
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:385
+msgid "The gallery is turned off for this product by custom code (the wcgs_disable_gallery_slider filter), so your store shows the default WooCommerce gallery."
+msgstr "La galerie est désactivée pour ce produit par du code personnalisé (le filtre wcgs_disable_gallery_slider) : votre boutique affiche donc la galerie WooCommerce par défaut."
+
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:395
+msgid "This layout is inactive, so your store does not use it yet. Activate it in the layouts list once it is assigned."
+msgstr "Cette mise en page est inactive : votre boutique ne l’utilise pas encore. Activez-la dans la liste des mises en page une fois qu’elle est attribuée."
+
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:401
+msgid "The free version applies only your first layout, so your store does not use this one. Upgrade to Pro to use more layouts."
+msgstr "La version gratuite n’applique que votre première mise en page : votre boutique n’utilise donc pas celle-ci. Passez à Pro pour utiliser davantage de mises en page."
+
+#. translators: %s: layout title.
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:408
+#, php-format
+msgid "On your store this product uses the “%s” layout. Assign it to this layout to see this gallery there."
+msgstr "Sur votre boutique, ce produit utilise la mise en page « %s ». Attribuez-le à cette mise en page pour y voir cette galerie."
+
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:415
+msgid "On your store this product uses the Global Settings. Assign it to this layout to see this gallery there."
+msgstr "Sur votre boutique, ce produit utilise les réglages globaux. Attribuez-le à cette mise en page pour y voir cette galerie."
+
+#. translators: %s: layout title.
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:423
+#, php-format
+msgid "On your store this product uses the “%s” layout, which overrides some of these settings."
+msgstr "Sur votre boutique, ce produit utilise la mise en page « %s », qui remplace certains de ces réglages."
+
+#: admin/dashboard/class-woo-gallery-slider-preview-api.php:431
+msgid "This product has no images. Pick another product to preview the gallery."
+msgstr "Ce produit n’a aucune image. Choisissez un autre produit pour prévisualiser la galerie."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:316
+msgid "Unknown search type."
+msgstr "Type de recherche inconnu."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:337
+msgid "Unknown plugin to migrate from."
+msgstr "Extension source de la migration inconnue."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:430
+msgid "Choose at least one layout to export."
+msgstr "Choisissez au moins une mise en page à exporter."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:435
+msgid "Unknown export type."
+msgstr "Type d’export inconnu."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:440
+msgid "There are no layouts to export."
+msgstr "Il n’y a aucune mise en page à exporter."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:458
+#: build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/settings/ImportExportTab.jsx:283
+msgid "This file is not a Reno Product Gallery export."
+msgstr "Ce fichier n’est pas un export de Reno Product Gallery."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:465
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:501
+msgid "Nothing to import."
+msgstr "Rien à importer."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:482
+msgid "Imported the first layout of the file. The free version includes one per-product layout."
+msgstr "Première mise en page du fichier importée. La version gratuite inclut une mise en page par produit."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:483
+msgid "Imported 1 layout."
+msgstr "1 mise en page importée."
+
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:496
+msgid "Global settings imported."
+msgstr "Réglages globaux importés."
+
+#. translators: %d: layout ID.
+#: admin/dashboard/class-woo-gallery-slider-settings-api.php:681
+#, php-format
+msgid "(no title) #%d"
+msgstr "(sans titre) #%d"
+
+#: admin/helper/class-woo-gallery-slider-cron.php:37
+msgid "Once Weekly"
+msgstr "Une fois par semaine"
+
+#. translators: %s: plugin name.
+#: admin/partials/class-wgs-admin-notices.php:112
+#, php-format
+msgid "Enjoying %s?"
+msgstr "Vous appréciez %s ?"
+
+#. translators: 1: plugin name, 2: WordPress.org reviews link.
+#: admin/partials/class-wgs-admin-notices.php:113
+#, php-format
+msgid "We hope you had a wonderful experience using %1$s. Please take a moment to leave a review on %2$s. Your positive review will help us improve. Thank you! 😊"
+msgstr "Nous espérons que vous avez apprécié %1$s. Prenez un instant pour laisser un avis sur %2$s. Votre avis positif nous aidera à nous améliorer. Merci ! 😊"
+
+#: admin/partials/class-wgs-admin-notices.php:116
+msgid "Ok, you deserve ★★★★★"
+msgstr "D’accord, vous méritez ★★★★★"
+
+#: admin/partials/class-wgs-admin-notices.php:117
+msgid "Nope, maybe later"
+msgstr "Non, peut-être plus tard"
+
+#: admin/partials/class-wgs-admin-notices.php:119
+msgid "Never show again"
+msgstr "Ne plus afficher"
+
+#: admin/partials/class-wgs-admin-notices.php:163
+msgid "Unauthorized."
+msgstr "Non autorisé."
+
+#: admin/partials/class-wgs-admin-notices.php:209
+msgid "Authorization failed!"
+msgstr "Échec de l’autorisation !"
+
+#: admin/partials/class-wgs-admin-notices.php:235
+msgid "Install"
+msgstr "Installer"
+
+#: admin/partials/class-wgs-admin-notices.php:236
+msgid "Install Now"
+msgstr "Installer maintenant"
+
+#: admin/partials/class-wgs-admin-notices.php:242
+#: admin/partials/class-wgs-admin-notices.php:243
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:370
+msgid "Activate"
+msgstr "Activer"
+
+#. translators: 1: Smart Swatches plugin link, 2: Reno Product Gallery plugin link.
+#: admin/partials/class-wgs-admin-notices.php:274
+#, php-format
+msgid "Use the %1$s plugin with %2$s to transform dropdowns into <strong>Color, Button, Radio, and Image Swatches</strong>—a perfect match to <strong>boost sales! 🚀</strong>"
+msgstr "Utilisez l’extension %1$s avec %2$s pour transformer les menus déroulants en <strong>échantillons de couleur, bouton, radio et image</strong> — l’association idéale pour <strong>booster vos ventes ! 🚀</strong>"
+
+#: admin/partials/class-wgs-admin-notices.php:288
+msgid "Dismiss this notice."
+msgstr "Ignorer cette notification."
+
+#: includes/class-woo-gallery-slider-product-gallery-video.php:135
+#: includes/class-woo-gallery-slider-product-gallery-video.php:241
+#: includes/class-woo-gallery-slider-product-gallery-video.php:254
+msgid "Reno Product Gallery Videos"
+msgstr "Vidéos Reno Product Gallery"
+
+#. translators: %s: image URL
+#: includes/class-woo-gallery-slider-product-gallery-video.php:484
+#: includes/class-woo-gallery-slider-variation-image-import.php:566
+#, php-format
+msgid "Not able to attach \"%s\"."
+msgstr "Impossible de joindre « %s »."
+
+#: includes/class-woo-gallery-slider-variation-image-import.php:155
+#: includes/class-woo-gallery-slider-variation-image-import.php:292
+#: includes/class-woo-gallery-slider-variation-image-import.php:305
+msgid "Reno Product Gallery Variation Images"
+msgstr "Images de variation Reno Product Gallery"
+
+#. translators: %s: image URL
+#: includes/class-woo-gallery-slider-variation-image-import.php:585
+#, php-format
+msgid "Unable to use image \"%s\"."
+msgstr "Impossible d’utiliser l’image « %s »."
+
+#: includes/class-woo-gallery-slider-video-url.php:118
+msgid "Video URL shown for this image in Reno Product Gallery."
+msgstr "URL de la vidéo affichée pour cette image dans Reno Product Gallery."
+
+#: includes/class-woo-gallery-slider.php:118
+msgid "Go Pro!"
+msgstr "Passez à Pro !"
+
+#. translators: %s: video host name, e.g. Vimeo.
+#: public/class-woo-gallery-slider-public.php:534
+#: public/partials/product-images.php:606 build/admin/wcgs-dashboard.js:19
+#: build/admin/wcgs-dashboard.js:20
+#: src/admin/pages/globalSettings/LivePreview/engine/Gallery.jsx:31
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:91
+#, php-format
+msgid "%s video"
+msgstr "Vidéo %s"
+
+#: public/class-woo-gallery-slider-public.php:535
+#: public/partials/product-images.php:622
+#: public/partials/product-images.php:637 build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/engine/Gallery.jsx:300
+#: src/admin/pages/globalSettings/LivePreview/engine/Gallery.jsx:331
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:990
+msgid "Open lightbox"
+msgstr "Ouvrir la lightbox"
+
+#: public/class-woo-gallery-slider-public.php:536
+#: public/partials/product-images.php:879 build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/engine/Gallery.jsx:670
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:672
+msgid "Next slide"
+msgstr "Diapositive suivante"
+
+#: public/class-woo-gallery-slider-public.php:537
+#: public/partials/product-images.php:880 build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/engine/Gallery.jsx:679
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:668
+msgid "Previous slide"
+msgstr "Diapositive précédente"
+
+#: public/partials/class/class-public-helper.php:34
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:19
+#: build/admin/wcgs-dashboard.js:23 build/admin/wcgs-dashboard.js:36
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/components/ChangelogDrawer/index.jsx:132
+#: src/admin/components/ChangelogDrawer/index.jsx:136
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:51
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:661
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:665
+#: src/admin/pages/perProductLayout/VideoModal.jsx:77
+#: src/admin/pages/settings/AdvancedTab.jsx:131
+msgid "Close"
+msgstr "Fermer"
+
+#: public/partials/class/class-public-helper.php:35
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:52
+msgid "Next"
+msgstr "Suivant"
+
+#: public/partials/class/class-public-helper.php:36
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:53
+msgid "Previous"
+msgstr "Précédent"
+
+#: public/partials/class/class-public-helper.php:37
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:54
+msgid "You can close this modal content with the ESC key"
+msgstr "Vous pouvez fermer cette fenêtre avec la touche Échap"
+
+#: public/partials/class/class-public-helper.php:38
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:58
+msgid "Something went wrong. Please try again later."
+msgstr "Une erreur s’est produite. Veuillez réessayer plus tard."
+
+#: public/partials/class/class-public-helper.php:39
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:62
+msgid "Image not found"
+msgstr "Image introuvable"
+
+#: public/partials/class/class-public-helper.php:40
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:63
+msgid "HTML element not found"
+msgstr "Élément HTML introuvable"
+
+#: public/partials/class/class-public-helper.php:41
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:67
+msgid "Error loading content: not found"
+msgstr "Erreur de chargement du contenu : introuvable"
+
+#: public/partials/class/class-public-helper.php:42
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:71
+msgid "Error loading content: forbidden"
+msgstr "Erreur de chargement du contenu : accès refusé"
+
+#: public/partials/class/class-public-helper.php:43
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:75
+msgid "Error loading page"
+msgstr "Erreur de chargement de la page"
+
+#: public/partials/class/class-public-helper.php:44
+#: public/partials/class/class-public-helper.php:45
+#: build/admin/wcgs-dashboard.js:19
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:76
+#: src/admin/pages/globalSettings/LivePreview/Product/engine.js:80
+msgid "Toggle full-screen mode"
+msgstr "Activer ou désactiver le plein écran"
+
+#. translators: 1: WooCommerce plugin details link start, 2: link end.
+#: woo-gallery-slider.php:152
+#, php-format
+msgid "You must install and activate the %1$sWooCommerce%2$s plugin for <strong>Reno Product Gallery</strong> to work."
+msgstr "Vous devez installer et activer l’extension %1$sWooCommerce%2$s pour que <strong>Reno Product Gallery</strong> fonctionne."
+
+#: block/variation-images/build/index.js:6722
+msgid "Remove image"
+msgstr "Retirer l’image"
+
+#: block/variation-images/build/index.js:6796
+msgid "Remove All"
+msgstr "Tout retirer"
+
+#: block/variation-images/build/index.js:6821
+msgid "Add More"
+msgstr "Ajouter plus"
+
+#: block/variation-images/build/index.js:6873
+msgid "Add Variation Images"
+msgstr "Ajouter des images de variation"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/sections.js:13
+msgid "Gallery Slider"
+msgstr "Diaporama de la galerie"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/sections.js:17
+msgid "Navigation & Pagination"
+msgstr "Navigation et pagination"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:15
+#: src/admin/constants/sections.js:24
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:57
+msgid "Thumbnails Navigation"
+msgstr "Navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/sections.js:28
+msgid "Product Image"
+msgstr "Image du produit"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/sections.js:32
+msgid "Product Image Zoom"
+msgstr "Zoom de l’image produit"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:15
+#: build/admin/wcgs-dashboard.js:53 src/admin/constants/sections.js:36
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:78
+#: src/admin/pages/wizard/constants.js:50
+msgid "Product Video Gallery"
+msgstr "Galerie vidéo du produit"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:43
+#: src/admin/constants/sections.js:43 src/admin/constants/sections.js:44
+#: src/admin/pages/settings/AdvancedTab.jsx:226
+msgid "General"
+msgstr "Général"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/sections.js:50
+msgid "Gallery"
+msgstr "Galerie"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:53
+#: src/admin/constants/sections.js:56 src/admin/constants/sections.js:57
+#: src/admin/pages/wizard/constants.js:40
+#: src/admin/pages/wizard/constants.js:41
+msgid "Lightbox"
+msgstr "Lightbox"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:53
+#: src/admin/constants/sections.js:62 src/admin/pages/wizard/constants.js:61
+msgid "Shop Page Video"
+msgstr "Vidéo sur la page boutique"
+
+#: build/admin/wcgs-dashboard.js:1 build/admin/wcgs-dashboard.js:53
+#: src/admin/constants/sections.js:63 src/admin/pages/wizard/constants.js:51
+msgid "Video"
+msgstr "Vidéo"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/settingsTabs.js:11
+msgid "Advanced Controls"
+msgstr "Contrôles avancés"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/settingsTabs.js:23
+msgid "Speed Optimization"
+msgstr "Optimisation de la vitesse"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/settingsTabs.js:41
+msgid "Migration"
+msgstr "Migration"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/settingsTabs.js:46
+msgid "Import & Export"
+msgstr "Import et export"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/constants/settingsTabs.js:56
+msgid "Additional CSS & JS"
+msgstr "CSS et JS additionnels"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:144
+msgid "Could not load the dashboard data."
+msgstr "Impossible de charger les données du tableau de bord."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:176
+msgid "Could not clear the gallery cache."
+msgstr "Impossible de vider le cache de la galerie."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:355
+msgid "Could not load the settings."
+msgstr "Impossible de charger les réglages."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:397
+#: src/admin/store/actions.js:546
+msgid "Changes saved"
+msgstr "Modifications enregistrées"
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:405
+msgid "Could not save the settings."
+msgstr "Impossible d’enregistrer les réglages."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:504
+msgid "Could not load the global settings."
+msgstr "Impossible de charger les réglages globaux."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:554
+msgid "Could not save the global settings."
+msgstr "Impossible d’enregistrer les réglages globaux."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:758
+msgid "Could not load the layouts."
+msgstr "Impossible de charger les mises en page."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:803
+msgid "Could not load the layout."
+msgstr "Impossible de charger la mise en page."
+
+#: build/admin/wcgs-dashboard.js:1 src/admin/store/actions.js:956
+msgid "Layout saved as draft"
+msgstr "Mise en page enregistrée comme brouillon"
+
+#. translators: %s: number of products.
+#: build/admin/wcgs-dashboard.js:2 src/admin/store/actions.js:962
+msgid "Layout saved · applies to %s product"
+msgid_plural "Layout saved · applies to %s products"
+msgstr[0] "Mise en page enregistrée · s’applique à %s produit"
+msgstr[1] "Mise en page enregistrée · s’applique à %s produits"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/store/actions.js:979
+msgid "Could not save the layout."
+msgstr "Impossible d’enregistrer la mise en page."
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/store/actions.js:1032
+msgid "Could not delete the layout."
+msgstr "Impossible de supprimer la mise en page."
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/store/actions.js:1067
+msgid "Could not update the layouts."
+msgstr "Impossible de mettre à jour les mises en page."
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/store/actions.js:1096
+msgid "Could not save the order."
+msgstr "Impossible d’enregistrer l’ordre."
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HeaderTabs/index.jsx:70
+msgid "Dashboard sections"
+msgstr "Sections du tableau de bord"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/shared.jsx:117
+msgid "Pro"
+msgstr "Pro"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/shared.jsx:142
+#: src/admin/components/Pro/shared.jsx:146
+msgid "Get Pro"
+msgstr "Offre Pro"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/blocks.jsx:73
+#: src/admin/components/Pro/FeaturePopover.jsx:200
+#: src/admin/components/Pro/shared.jsx:181
+msgid "Upgrade to Pro"
+msgstr "Passer à Pro"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:162
+msgid "Zoom window"
+msgstr "Fenêtre de zoom"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:207
+msgid "Scale"
+msgstr "Échelle"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:230
+msgid "Round"
+msgstr "Ronde"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:53
+#: src/admin/components/Pro/visuals.jsx:231
+#: src/admin/pages/swatches/FeatureTour.jsx:316
+msgid "Rounded"
+msgstr "Arrondie"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:14
+#: build/admin/wcgs-dashboard.js:53 src/admin/components/Pro/visuals.jsx:232
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:153
+#: src/admin/pages/swatches/FeatureTour.jsx:317
+msgid "Square"
+msgstr "Carré"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:15
+#: src/admin/components/Pro/blocks.jsx:180
+#: src/admin/components/Pro/visuals.jsx:262
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:228
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:357
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:158
+msgid "Width"
+msgstr "Largeur"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/blocks.jsx:186
+#: src/admin/components/Pro/visuals.jsx:266
+msgid "Height"
+msgstr "Hauteur"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:313
+msgid "First Look — On-Body Review"
+msgstr "Premier aperçu : essai porté"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:314
+msgid "Fabric & Fit Close-Up"
+msgstr "Gros plan sur la matière et la coupe"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:315
+msgid "Three Ways to Style It"
+msgstr "Trois façons de le porter"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:325
+msgid "Watch Videos"
+msgstr "Voir les vidéos"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:355
+msgid "Classic Crew Pullover"
+msgstr "Pull col rond classique"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/Pro/visuals.jsx:365
+msgid "Product Videos · 3"
+msgstr "Vidéos du produit · 3"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:4
+#: src/admin/components/IconPicker/index.jsx:113
+#: src/admin/components/Pro/FeaturePopover.jsx:517
+msgid "Available in Reno Product Gallery Pro."
+msgstr "Disponible dans Reno Product Gallery Pro."
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:87
+msgid "Documentation"
+msgstr "Documentation"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:92
+msgid "Video Tutorials"
+msgstr "Tutoriels vidéo"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:97
+msgid "What’s New"
+msgstr "Nouveautés"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:102
+msgid "Contact Support"
+msgstr "Contacter le support"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:107
+msgid "About Us"
+msgstr "À propos"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:120
+msgid "Help & docs"
+msgstr "Aide et documentation"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:121
+msgid "Help"
+msgstr "Aide"
+
+#: build/admin/wcgs-dashboard.js:2 src/admin/components/HelpMenu/index.jsx:157
+msgid "Setup Wizard"
+msgstr "Assistant de configuration"
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/components/ChangelogDrawer/index.jsx:123
+msgid "Latest Updates - Changelog"
+msgstr "Dernières mises à jour - Journal des modifications"
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/components/ChangelogDrawer/index.jsx:154
+msgid "The changelog could not be loaded right now."
+msgstr "Le journal des modifications n’a pas pu être chargé pour le moment."
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/components/ChangelogDrawer/index.jsx:164
+msgid "View the changelog online"
+msgstr "Voir le journal des modifications en ligne"
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/pages/settings/ConfirmDialog.jsx:122
+msgid "Cancel"
+msgstr "Annuler"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:12
+#: src/admin/components/DeviceTypeControl/index.jsx:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:52
+msgid "Desktop"
+msgstr "Ordinateur"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:12
+#: src/admin/components/DeviceTypeControl/index.jsx:13
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:60
+msgid "Tablet"
+msgstr "Tablette"
+
+#: build/admin/wcgs-dashboard.js:2 build/admin/wcgs-dashboard.js:12
+#: src/admin/components/DeviceTypeControl/index.jsx:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:64
+msgid "Mobile"
+msgstr "Mobile"
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/components/DeviceTypeControl/index.jsx:47
+msgid "Preview device"
+msgstr "Appareil de prévisualisation"
+
+#: build/admin/wcgs-dashboard.js:2
+#: src/admin/components/DeviceTypeControl/index.jsx:86
+msgid "Responsive value"
+msgstr "Valeur responsive"
+
+#. translators: %s: device name, e.g. "Tablet".
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/DeviceTypeControl/index.jsx:92
+msgid "Responsive value: %s"
+msgstr "Valeur responsive : %s"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/ControlHeader/index.jsx:36
+msgid "Reset to default"
+msgstr "Rétablir la valeur par défaut"
+
+#: build/admin/wcgs-dashboard.js:3 src/admin/components/NumberBox/index.jsx:133
+msgid "Increase"
+msgstr "Augmenter"
+
+#: build/admin/wcgs-dashboard.js:3 src/admin/components/NumberBox/index.jsx:145
+msgid "Decrease"
+msgstr "Diminuer"
+
+#: build/admin/wcgs-dashboard.js:3 src/admin/components/NumberBox/index.jsx:169
+#: src/admin/components/NumberGroup/index.jsx:102
+msgid "Unit"
+msgstr "Unité"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/ColorControl/index.jsx:227
+msgid "Open color picker"
+msgstr "Ouvrir le sélecteur de couleur"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:15
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/components/ColorControl/index.jsx:242
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:261
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:140
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:160
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:220
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:122
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:183
+#: src/admin/pages/swatches/FeatureTour.jsx:260
+msgid "Color"
+msgstr "Couleur"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/ColorControl/index.jsx:349
+msgid "Saved colors"
+msgstr "Couleurs enregistrées"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:6
+#: build/admin/wcgs-dashboard.js:15 build/admin/wcgs-dashboard.js:56
+#: src/admin/components/BoxShadowControl/index.jsx:21
+#: src/admin/components/MultiSelect/index.jsx:56
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:58
+#: src/admin/pages/wizard/index.jsx:450
+msgid "None"
+msgstr "Aucun"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/BoxShadowControl/index.jsx:24
+msgid "Outset"
+msgstr "Relief"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/BoxShadowControl/index.jsx:26
+msgid "Inset"
+msgstr "Incrusté"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/BoxShadowControl/index.jsx:58
+msgid "Box Shadow"
+msgstr "Ombre portée"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:15
+#: src/admin/components/BoxShadowControl/index.jsx:108
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Field.jsx:275
+msgid "X"
+msgstr "X"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:15
+#: src/admin/components/BoxShadowControl/index.jsx:114
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Field.jsx:280
+msgid "Y"
+msgstr "Y"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:15
+#: src/admin/components/BoxShadowControl/index.jsx:120
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Field.jsx:283
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:99
+msgid "Blur"
+msgstr "Flou"
+
+#: build/admin/wcgs-dashboard.js:3 build/admin/wcgs-dashboard.js:15
+#: src/admin/components/BoxShadowControl/index.jsx:126
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Field.jsx:286
+msgid "Spread"
+msgstr "Étendue"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/BoxShadowControl/index.jsx:134
+msgid "Shadow Type"
+msgstr "Type d’ombre"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/BoxShadowControl/index.jsx:143
+msgid "Shadow Color"
+msgstr "Couleur de l’ombre"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:103
+msgid "Top & Bottom"
+msgstr "Haut et bas"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:108
+msgid "Left & Right"
+msgstr "Gauche et droite"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:116
+msgctxt "spacing side"
+msgid "Top"
+msgstr "Haut"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:121
+msgid "Right"
+msgstr "Droite"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:122
+msgctxt "spacing side"
+msgid "Bottom"
+msgstr "Bas"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:127
+msgid "Left"
+msgstr "Gauche"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:134
+msgid "Unlink values"
+msgstr "Dissocier les valeurs"
+
+#: build/admin/wcgs-dashboard.js:3
+#: src/admin/components/SpacingControl/index.jsx:135
+msgid "Link values"
+msgstr "Lier les valeurs"
+
+#. translators: %d: number of icon styles.
+#: build/admin/wcgs-dashboard.js:4 src/admin/components/IconPicker/index.jsx:98
+msgid "%d more icon styles"
+msgstr "%d autres styles d’icône"
+
+#: build/admin/wcgs-dashboard.js:4
+#: src/admin/components/IconPicker/index.jsx:101
+msgid "Unlock every icon style with Pro."
+msgstr "Débloquez tous les styles d’icône avec Pro."
+
+#: build/admin/wcgs-dashboard.js:4
+#: src/admin/components/IconPicker/index.jsx:112
+msgid "More icon styles"
+msgstr "Plus de styles d’icône"
+
+#. translators: 1: number of styles, 2: setting name, e.g. "active thumbnail".
+#: build/admin/wcgs-dashboard.js:5 src/admin/components/CardSelect/index.jsx:93
+msgid "%1$d more %2$s styles"
+msgstr "%1$d autres styles pour %2$s"
+
+#: build/admin/wcgs-dashboard.js:5 src/admin/components/CardSelect/index.jsx:97
+msgid "Unlock every style with Pro."
+msgstr "Débloquez tous les styles avec Pro."
+
+#. translators: %d: number of Pro styles.
+#: build/admin/wcgs-dashboard.js:6
+#: src/admin/components/CardSelect/index.jsx:137
+msgid "+%d more"
+msgstr "+%d autres"
+
+#. translators: %s: option name.
+#. translators: %s: item name.
+#: build/admin/wcgs-dashboard.js:7 build/admin/wcgs-dashboard.js:41
+#: src/admin/components/MultiSelect/index.jsx:175
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:894
+msgid "Remove %s"
+msgstr "Retirer %s"
+
+#: build/admin/wcgs-dashboard.js:7 build/admin/wcgs-dashboard.js:9
+#: build/admin/wcgs-dashboard.js:40
+#: src/admin/components/MediaUpload/index.jsx:120
+#: src/admin/components/MediaUpload/index.jsx:124
+#: src/admin/components/MultiSelect/index.jsx:181
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:888
+msgid "Remove"
+msgstr "Retirer"
+
+#: build/admin/wcgs-dashboard.js:7
+#: src/admin/components/MultiSelect/index.jsx:216
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: build/admin/wcgs-dashboard.js:7
+#: src/admin/components/MultiSelect/index.jsx:220
+msgid "Search options"
+msgstr "Rechercher dans les options"
+
+#: build/admin/wcgs-dashboard.js:7
+#: src/admin/components/MultiSelect/index.jsx:305
+msgid "Searching…"
+msgstr "Recherche…"
+
+#. translators: %s: search text.
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/MultiSelect/index.jsx:315
+msgid "No matches for “%s”"
+msgstr "Aucun résultat pour « %s »"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:19
+msgid "Thumbs Bottom"
+msgstr "Miniatures en bas"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:23
+msgid "Thumbs Left"
+msgstr "Miniatures à gauche"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:27
+msgid "Thumbs Right"
+msgstr "Miniatures à droite"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:31
+msgid "Thumbs Top"
+msgstr "Miniatures en haut"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:35
+msgid "Slider"
+msgstr "Diaporama"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:39
+msgid "Tiles"
+msgstr "Mosaïque"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:44
+msgid "Hierarchy Grid"
+msgstr "Grille hiérarchique"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:49
+msgid "Modern Grid"
+msgstr "Grille moderne"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:54
+msgid "Anchor Nav"
+msgstr "Navigation ancrée"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:59
+msgid "Vertical Scroll"
+msgstr "Défilement vertical"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:64
+msgid "Multi-row Thumbs"
+msgstr "Miniatures sur plusieurs lignes"
+
+#: build/admin/wcgs-dashboard.js:8 build/admin/wcgs-dashboard.js:20
+#: src/admin/components/LayoutPicker/index.jsx:143
+#: src/admin/components/LayoutPicker/index.jsx:304
+#: src/admin/pages/globalSettings/LivePreview/LayoutDrawer.jsx:118
+msgid "Gallery Layouts"
+msgstr "Mises en page de galerie"
+
+#: build/admin/wcgs-dashboard.js:8
+#: src/admin/components/LayoutPicker/index.jsx:288
+msgid "Change Layout"
+msgstr "Changer de mise en page"
+
+#. translators: %s: layout name.
+#: build/admin/wcgs-dashboard.js:9 build/admin/wcgs-dashboard.js:21
+#: src/admin/components/LayoutPicker/index.jsx:312
+#: src/admin/pages/globalSettings/LivePreview/LayoutDrawer.jsx:126
+msgid "%s selected"
+msgstr "Sélection : %s"
+
+#: build/admin/wcgs-dashboard.js:9
+#: src/admin/components/MediaUpload/index.jsx:64
+msgid "Select file"
+msgstr "Sélectionner un fichier"
+
+#: build/admin/wcgs-dashboard.js:9
+#: src/admin/components/MediaUpload/index.jsx:67
+msgid "Use this file"
+msgstr "Utiliser ce fichier"
+
+#: build/admin/wcgs-dashboard.js:9
+#: src/admin/components/MediaUpload/index.jsx:114
+msgid "Replace"
+msgstr "Remplacer"
+
+#: build/admin/wcgs-dashboard.js:9 src/admin/pages/perProductLayout/utils.js:78
+msgid "1 category"
+msgstr "1 catégorie"
+
+#. translators: %d: number of categories.
+#: build/admin/wcgs-dashboard.js:10
+#: src/admin/pages/perProductLayout/utils.js:84
+msgid "%d categories"
+msgstr "%d catégories"
+
+#. translators: %d: number of products.
+#: build/admin/wcgs-dashboard.js:11 build/admin/wcgs-dashboard.js:33
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:505
+#: src/admin/pages/perProductLayout/utils.js:93
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d produit"
+msgstr[1] "%d produits"
+
+#. translators: %d: number of excluded products.
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/utils.js:108
+msgid "%d excluded"
+msgid_plural "%d excluded"
+msgstr[0] "%d exclu"
+msgstr[1] "%d exclus"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/utils.js:120
+msgid "Not assigned yet"
+msgstr "Pas encore attribuée"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:168
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:172
+msgid "Back to Layouts"
+msgstr "Retour aux mises en page"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:184
+msgid "Rename layout"
+msgstr "Renommer la mise en page"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:201
+msgid "Layout name"
+msgstr "Nom de la mise en page"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:226
+msgid "Assign To"
+msgstr "Attribuer à"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:52
+#: src/admin/pages/globalSettings/SettingsPanel/PanelHeader.jsx:70
+#: src/admin/pages/globalSettings/SettingsPanel/PanelHeader.jsx:80
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:243
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:252
+#: src/admin/pages/settings/index.jsx:114
+#: src/admin/pages/settings/index.jsx:126
+msgid "Reset to defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:52
+#: build/admin/wcgs-dashboard.js:55
+#: src/admin/pages/globalSettings/SettingsPanel/PanelHeader.jsx:96
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:265
+#: src/admin/pages/settings/index.jsx:141 src/admin/pages/wizard/index.jsx:427
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:15
+#: build/admin/wcgs-dashboard.js:52
+#: src/admin/pages/globalSettings/SettingsPanel/PanelHeader.jsx:97
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:63
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:266
+#: src/admin/pages/settings/index.jsx:145
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:292
+msgid "This layout isn’t assigned yet"
+msgstr "Cette mise en page n’est pas encore attribuée"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:298
+msgid "Assign it to categories or products to use it on your store, or save it as a draft and assign it later."
+msgstr "Attribuez-la à des catégories ou des produits pour l’utiliser sur votre boutique, ou enregistrez-la comme brouillon et attribuez-la plus tard."
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:312
+msgid "Save as Draft"
+msgstr "Enregistrer comme brouillon"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:326
+msgid "Assign Now"
+msgstr "Attribuer maintenant"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:134
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:339
+msgid "Reset This Layout?"
+msgstr "Réinitialiser cette mise en page ?"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:145
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:343
+msgid "All options in this layout go back to their starting values from Global Settings. Nothing changes on your store until you save."
+msgstr "Toutes les options de cette mise en page reviennent à leurs valeurs de départ issues des réglages globaux. Rien ne change sur votre boutique tant que vous n’enregistrez pas."
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:15
+#: build/admin/wcgs-dashboard.js:52
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:154
+#: src/admin/pages/perProductLayout/EditorHeader.jsx:347
+#: src/admin/pages/settings/index.jsx:213
+msgid "Yes, Reset"
+msgstr "Oui, réinitialiser"
+
+#: build/admin/wcgs-dashboard.js:12 build/admin/wcgs-dashboard.js:57
+#: src/admin/components/Header.jsx:38 src/admin/pages/wizard/index.jsx:487
+msgid "Reno Product Gallery"
+msgstr "Reno Product Gallery"
+
+#: build/admin/wcgs-dashboard.js:12 src/admin/components/Header.jsx:48
+msgid "View the changelog"
+msgstr "Voir le journal des modifications"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:29
+msgid "Set custom size"
+msgstr "Définir une taille personnalisée"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:56
+msgid "Laptop"
+msgstr "Portable"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:72
+msgid "Always"
+msgstr "Toujours"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:76
+msgid "On Hover"
+msgstr "Au survol"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:81
+msgid "Click"
+msgstr "Clic"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:84
+msgid "Mouseover"
+msgstr "Survol"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:91
+msgid "Inline"
+msgstr "Intégré"
+
+#: build/admin/wcgs-dashboard.js:12
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:93
+msgid "Popup"
+msgstr "Popup"
+
+#. translators: %d: icon style number.
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:114
+msgid "Style %d"
+msgstr "Style %d"
+
+#: build/admin/wcgs-dashboard.js:14 build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:121
+#: src/admin/pages/swatches/FeatureTour.jsx:315
+msgid "Circle"
+msgstr "Cercle"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:127
+msgid "Circle Outline"
+msgstr "Cercle (contour)"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:132
+msgid "Filled Circle"
+msgstr "Cercle plein"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:137
+msgid "Triangle"
+msgstr "Triangle"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:142
+msgid "Triangle Outline"
+msgstr "Triangle (contour)"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:147
+msgid "Rounded Square"
+msgstr "Carré arrondi"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:159
+msgid "Camera"
+msgstr "Appareil photo"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:164
+msgid "Media"
+msgstr "Média"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:168
+msgid "Native"
+msgstr "Natif"
+
+#: build/admin/wcgs-dashboard.js:14 build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:46
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:184
+msgid "Zoom In"
+msgstr "Zoom avant"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:189
+msgid "Magnifier Plus"
+msgstr "Loupe plus"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:194
+msgid "Expand"
+msgstr "Agrandir"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:199
+msgid "Expand Frame"
+msgstr "Cadre agrandi"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:204
+msgid "Expand All"
+msgstr "Tout agrandir"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:209
+msgid "Corner Arrows"
+msgstr "Flèches d’angle"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:214
+msgid "Eye"
+msgstr "Œil"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:219
+msgid "Eye Filled"
+msgstr "Œil plein"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:225
+msgid "Plus"
+msgstr "Plus"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:230
+msgid "Small Plus"
+msgstr "Petit plus"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:235
+msgid "Info"
+msgstr "Info"
+
+#: build/admin/wcgs-dashboard.js:14
+#: src/admin/pages/globalSettings/SettingsPanel/sections/options.js:241
+msgid "Focus"
+msgstr "Focus"
+
+#. translators: %s: device name, e.g. "Desktop".
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/useGlobalSettings.js:62
+msgid "Use the %s value"
+msgstr "Utiliser la valeur %s"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:33
+msgid "Border Around"
+msgstr "Bordure autour"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:35
+msgid "Inner Line"
+msgstr "Ligne intérieure"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:36
+msgid "Outer Line"
+msgstr "Ligne extérieure"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:37
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:47
+msgid "Zoom Out"
+msgstr "Zoom arrière"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:38
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:56
+msgid "Opacity"
+msgstr "Opacité"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:45
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:78
+msgid "Normal"
+msgstr "Normal"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:48
+msgid "Slide Up"
+msgstr "Glisser vers le haut"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:49
+msgid "Slide Down"
+msgstr "Glisser vers le bas"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:57
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:139
+msgid "Grayscale"
+msgstr "Niveaux de gris"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:15
+msgid "Infinite Loop"
+msgstr "Boucle infinie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:19
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:21
+msgid "RTL Mode"
+msgstr "Mode RTL"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:22
+msgid "Free Mode"
+msgstr "Mode libre"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:23
+msgid "Mouse Wheel"
+msgstr "Molette de la souris"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:17
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:28
+msgid "Slide"
+msgstr "Glissement"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:18
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:85
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:29
+msgid "Fade"
+msgstr "Fondu"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:30
+msgid "Flip"
+msgstr "Retournement"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:31
+msgid "Cube"
+msgstr "Cube"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:25
+msgid "Bullets"
+msgstr "Puces"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:26
+msgid "Dynamic"
+msgstr "Dynamique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:27
+msgid "Strokes"
+msgstr "Traits"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:28
+msgid "Numbers"
+msgstr "Numéros"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:31
+msgid "Progress Bar"
+msgstr "Barre de progression"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:33
+msgid "Dot Hopper"
+msgstr "Point sauteur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:36
+msgid "Expanding Dot"
+msgstr "Point extensible"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:40
+msgid "Flexing Fraction"
+msgstr "Fraction flexible"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:55
+msgid "Vertically Center"
+msgstr "Centré verticalement"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:91
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:59
+msgid "Bottom Right"
+msgstr "En bas à droite"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:98
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:63
+msgid "Bottom Left"
+msgstr "En bas à gauche"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:67
+msgid "Bottom Center"
+msgstr "En bas au centre"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:21
+msgid "Outer"
+msgstr "Extérieur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:24
+msgid "Inner Right"
+msgstr "Intérieur droit"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:26
+msgid "Inner"
+msgstr "Intérieur"
+
+#: build/admin/wcgs-dashboard.js:15 build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:27
+#: src/admin/pages/perProductLayout/utils.js:17
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:12
+msgid "Default"
+msgstr "Par défaut"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:17
+msgid "Inside (2×)"
+msgstr "Intérieur (2×)"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:22
+msgid "Outside"
+msgstr "Extérieur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:25
+msgid "Outside Zoom"
+msgstr "Zoom extérieur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:26
+msgid "A magnified view opens in a window beside the main image as shoppers move across it."
+msgstr "Une vue agrandie s’ouvre dans une fenêtre à côté de l’image principale lorsque les clients la survolent."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:35
+msgid "Magnific"
+msgstr "Magnific"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:38
+msgid "Magnific Zoom"
+msgstr "Zoom Magnific"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:39
+msgid "A round magnifying lens follows the cursor and enlarges the detail beneath it."
+msgstr "Une loupe ronde suit le curseur et agrandit le détail situé en dessous."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:50
+msgid "Cursor style"
+msgstr "Style du curseur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:51
+msgid "Exclude zoom"
+msgstr "Exclure du zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:53
+msgid "Mouse-wheel zoom"
+msgstr "Zoom à la molette"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:55
+msgid "Mouse-Wheel Zoom"
+msgstr "Zoom à la molette"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:56
+msgid "Shoppers scroll to zoom in and out right on the image."
+msgstr "Les clients tournent la molette pour zoomer et dézoomer directement sur l’image."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:64
+msgid "Zoom scale"
+msgstr "Échelle du zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:66
+msgid "Zoom Scale"
+msgstr "Échelle du zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:67
+msgid "Set how far the image magnifies, from a subtle 1.5x to a close 3x."
+msgstr "Définissez le niveau d’agrandissement de l’image, de 1.5x pour un effet subtil à 3x pour un gros plan."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:75
+msgid "Lens style"
+msgstr "Style de la loupe"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:77
+msgid "Lens Style"
+msgstr "Style de la loupe"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:78
+msgid "Choose the lens shape and border to match your store."
+msgstr "Choisissez la forme et la bordure de la loupe selon le style de votre boutique."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:85
+msgid "Image overlay"
+msgstr "Superposition de l’image"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:87
+msgid "Zoom window size & shadow"
+msgstr "Taille et ombre de la fenêtre de zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:18
+msgid "In Gallery"
+msgstr "Dans la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:22
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:25
+msgid "Playlist Button"
+msgstr "Bouton de playlist"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:26
+msgid "Group product videos behind one button. Shoppers open a tidy playlist right on the gallery."
+msgstr "Regroupez les vidéos du produit derrière un seul bouton. Les clients ouvrent une playlist bien ordonnée directement dans la galerie."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:39
+msgid "At Starting of the Slider"
+msgstr "Au début du diaporama"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:43
+msgid "Keep Videos in Default Position"
+msgstr "Conserver la position par défaut des vidéos"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:50
+msgid "End of the Slider"
+msgstr "À la fin du diaporama"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:57
+msgid "Playlist button"
+msgstr "Bouton de playlist"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:58
+msgid "Custom video icon upload"
+msgstr "Téléversement d’une icône vidéo personnalisée"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:59
+msgid "Video icon position & size"
+msgstr "Position et taille de l’icône vidéo"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:22
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:60
+msgid "Autoplay & loop"
+msgstr "Lecture automatique et boucle"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:61
+msgid "Self-hosted player style"
+msgstr "Style du lecteur auto-hébergé"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:62
+msgid "YouTube player controls"
+msgstr "Commandes du lecteur YouTube"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:19
+msgid "Classic"
+msgstr "Classique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:20
+msgid "Crossfade"
+msgstr "Fondu enchaîné"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:23
+msgid "No Animation"
+msgstr "Aucune animation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:30
+msgid "Overlay background"
+msgstr "Arrière-plan de la superposition"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:31
+msgid "Icon visibility"
+msgstr "Visibilité des icônes"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:32
+msgid "Slideshow"
+msgstr "Défilement automatique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:33
+msgid "Thumbnail gallery"
+msgstr "Galerie de miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:34
+msgid "Image download"
+msgstr "Téléchargement des images"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:35
+msgid "Zoom & rotate"
+msgstr "Zoom et rotation"
+
+#: build/admin/wcgs-dashboard.js:15 build/admin/wcgs-dashboard.js:20
+#: src/admin/pages/globalSettings/LivePreview/LayoutDrawer.jsx:97
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:103
+msgid "Gallery Layout"
+msgstr "Mise en page de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:114
+msgid "Thumbnails"
+msgstr "Miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:122
+msgid "Thumbnail Items per View"
+msgstr "Miniatures par vue"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:133
+msgid "Vertical Thumbnails Width"
+msgstr "Largeur des miniatures verticales"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:144
+msgid "Thumbnails Space"
+msgstr "Espacement des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:148
+msgid "Horizontal and vertical spacing between thumbnails."
+msgstr "Espacement horizontal et vertical entre les miniatures."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:157
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:95
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:173
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:102
+msgid "Vertical"
+msgstr "Vertical"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:192
+msgid "Thumbnails Inner Padding"
+msgstr "Marge intérieure des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:196
+msgid "Padding inside each thumbnail, around the image."
+msgstr "Marge intérieure de chaque miniature, autour de l’image."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:206
+msgid "Thumbnails Size"
+msgstr "Taille des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:210
+msgid "Width and height of each thumbnail."
+msgstr "Largeur et hauteur de chaque miniature."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:220
+msgid "Thumbnails Border"
+msgstr "Bordure des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:244
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:170
+msgid "Radius"
+msgstr "Rayon"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:273
+msgid "Hover"
+msgstr "Survol"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:286
+msgid "Thumbnails Hover Effect"
+msgstr "Effet de survol des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:296
+msgid "Thumbnails Activate On"
+msgstr "Activation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:307
+msgid "Active & Inactive Thumbnails"
+msgstr "Miniatures actives et inactives"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:315
+msgid "Active Thumbnail Style"
+msgstr "Style de la miniature active"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:344
+msgid "Active Thumbnails Bottom Line"
+msgstr "Ligne inférieure des miniatures actives"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:348
+msgid "Active Thumbnail Border"
+msgstr "Bordure de la miniature active"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:369
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:224
+msgid "Active Color"
+msgstr "Couleur active"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:379
+msgid "Active Thumbnail Box Shadow"
+msgstr "Ombre portée de la miniature active"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:392
+msgid "Active Thumbnail Box Shadow Color"
+msgstr "Couleur de l’ombre portée de la miniature active"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:402
+msgid "Inactive Thumbnails Effect"
+msgstr "Effet des miniatures inactives"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:406
+msgid "Visual effect applied to thumbnails that are not currently selected."
+msgstr "Effet visuel appliqué aux miniatures qui ne sont pas sélectionnées."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:417
+msgid "Gallery Width"
+msgstr "Largeur de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:430
+msgid "Responsive Gallery Width"
+msgstr "Largeur responsive de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:434
+msgid "Desktop and laptop 0 keeps the Gallery Width above. Tablet applies below 768px, mobile below 480px."
+msgstr "Sur ordinateur et portable, 0 conserve la largeur de galerie ci-dessus. La valeur tablette s’applique sous 768px, la valeur mobile sous 480px."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:457
+msgid "Gallery Bottom Gap"
+msgstr "Espace sous la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:461
+msgid "Space below the gallery before the page content continues."
+msgstr "Espace sous la galerie avant la suite du contenu de la page."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:472
+msgid "Image Source"
+msgstr "Source des images"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:480
+msgid "Gallery Image Source"
+msgstr "Source des images de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:484
+msgid "All Images: shows the Product Gallery images plus every image inserted in the product description. Gallery Images: shows only the images added to the Product Gallery box."
+msgstr "Toutes les images : affiche les images de la galerie produit plus toutes les images insérées dans la description du produit. Images de la galerie : affiche uniquement les images ajoutées dans le bloc Galerie produit."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:492
+msgid "All Images"
+msgstr "Toutes les images"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:499
+msgid "Gallery Images"
+msgstr "Images de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:509
+msgid "Include Featured Image & Video"
+msgstr "Inclure l’image mise en avant et la vidéo"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:513
+msgid "Choose where the product’s featured image and video are added. To default gallery: they appear in the gallery shown before any variation is picked. To variation gallery: they stay in the gallery after a shopper selects a variation, alongside that variation’s images."
+msgstr "Choisissez où ajouter l’image mise en avant et la vidéo du produit. Dans la galerie par défaut : elles apparaissent dans la galerie affichée avant le choix d’une variation. Dans la galerie de variation : elles restent dans la galerie après qu’un client a choisi une variation, avec les images de cette variation."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:521
+msgid "To default gallery"
+msgstr "Dans la galerie par défaut"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:528
+msgid "To variation gallery"
+msgstr "Dans la galerie de variation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:538
+msgid "Default Gallery with Variation Images"
+msgstr "Galerie par défaut avec les images des variations"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:546
+msgid "Gallery Image Caption"
+msgstr "Légende des images de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/General.jsx:550
+msgid "Show the image caption beneath the main gallery image."
+msgstr "Afficher la légende de l’image sous l’image principale de la galerie."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:47
+msgid "AutoPlay"
+msgstr "Lecture automatique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:53
+msgid "AutoPlay Interval"
+msgstr "Intervalle de lecture automatique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:69
+msgid "AutoPlay Speed"
+msgstr "Vitesse de lecture automatique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:73
+msgid "Duration of the slide transition between images, in milliseconds."
+msgstr "Durée de la transition entre les images, en millisecondes."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:87
+msgid "Slide Orientation"
+msgstr "Orientation du défilement"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:59
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:112
+msgid "Sliding Effect"
+msgstr "Effet de transition"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:122
+msgid "Gallery Height"
+msgstr "Hauteur de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:131
+msgid "Adaptive"
+msgstr "Adaptative"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:138
+msgid "Max Image Height"
+msgstr "Hauteur maximale de l’image"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Slider.jsx:145
+msgid "Fixed Height"
+msgstr "Hauteur fixe"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:85
+msgid "Slider Navigation"
+msgstr "Navigation du diaporama"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:94
+msgid "Navigation Icon Style"
+msgstr "Style de l’icône de navigation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:105
+msgid "Navigation Visibility"
+msgstr "Visibilité de la navigation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:115
+msgid "Navigation Position"
+msgstr "Position de la navigation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:127
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:97
+msgid "Icon Size"
+msgstr "Taille de l’icône"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:143
+msgid "Nav Box Radius"
+msgstr "Rayon du bloc de navigation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:144
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:164
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:126
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:192
+msgid "Hover Color"
+msgstr "Couleur au survol"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:151
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:171
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:133
+msgid "Background"
+msgstr "Arrière-plan"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:158
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:178
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:140
+msgid "Hover Background"
+msgstr "Arrière-plan au survol"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:189
+msgid "Pagination"
+msgstr "Pagination"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:197
+msgid "Slider Pagination"
+msgstr "Pagination du diaporama"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:206
+msgid "Pagination Style"
+msgstr "Style de pagination"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:234
+msgid "Pagination Visibility"
+msgstr "Visibilité de la pagination"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/NavPag.jsx:244
+msgid "Pagination Margin"
+msgstr "Marge de la pagination"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:49
+msgid "This layout has no thumbnail arrows, so these settings do not apply to it."
+msgstr "Cette mise en page n’a pas de flèches de miniatures : ces réglages ne s’y appliquent donc pas."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:66
+msgid "Thumbnails Navigation Visibility"
+msgstr "Visibilité de la navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:76
+msgid "Thumbnails Navigation Style"
+msgstr "Style de navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:86
+msgid "Thumbnail Navigation Icon"
+msgstr "Icône de navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:150
+msgid "Thumbnails Navigation Border"
+msgstr "Bordure de navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:202
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:207
+msgid "Thumbnails Navigation Box Size"
+msgstr "Taille du bloc de navigation des miniatures"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ThumbsNav.jsx:211
+msgid "Set the width and height of the thumbnail arrows to match your gallery style."
+msgstr "Définissez la largeur et la hauteur des flèches des miniatures pour les assortir au style de votre galerie."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:22
+msgid "Image Size"
+msgstr "Taille de l’image"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:32
+msgid "Lazy Load"
+msgstr "Chargement différé"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:36
+msgid "Loads images only as shoppers reach them."
+msgstr "Charge les images uniquement lorsque les clients les atteignent."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:44
+msgid "Off"
+msgstr "Désactivé"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:51
+msgid "On Demand"
+msgstr "À la demande"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:61
+msgid "Preloader"
+msgstr "Préchargeur"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:70
+msgid "Preload Style"
+msgstr "Style du préchargement"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:92
+msgid "Gray"
+msgstr "Gris"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:111
+msgid "Border Radius"
+msgstr "Rayon de bordure"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:124
+msgid "Image Mode"
+msgstr "Mode d’image"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:132
+msgid "Original"
+msgstr "Original"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ProductImage.jsx:146
+msgid "Grayscale on hover"
+msgstr "Niveaux de gris au survol"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:106
+msgid "Enable Image Zoom"
+msgstr "Activer le zoom sur l’image"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:115
+msgid "Zoom Behavior"
+msgstr "Comportement du zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:123
+msgid "Zoom Style"
+msgstr "Style de zoom"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:145
+msgid "Zoom on Mobile"
+msgstr "Zoom sur mobile"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:154
+msgid "More Zoom Options in Pro"
+msgstr "Plus d’options de zoom avec Pro"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Zoom.jsx:158
+msgid "Finer control over how shoppers inspect details."
+msgstr "Un contrôle plus fin sur la façon dont les clients examinent les détails."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:88
+msgid "Presentation"
+msgstr "Présentation"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:96
+msgid "Video Presentation"
+msgstr "Présentation des vidéos"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:106
+msgid "Video Play Mode"
+msgstr "Mode de lecture des vidéos"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:117
+msgid "Play Icon"
+msgstr "Icône de lecture"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:125
+msgid "Video Icon Style"
+msgstr "Style de l’icône vidéo"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:137
+msgid "Gallery Order"
+msgstr "Ordre de la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:145
+msgid "Place of the Videos in Gallery"
+msgstr "Emplacement des vidéos dans la galerie"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:155
+msgid "More Video Options in Pro"
+msgstr "Plus d’options vidéo avec Pro"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Video.jsx:159
+msgid "More ways to present and play product videos."
+msgstr "Plus de façons de présenter et de lire les vidéos des produits."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:50
+msgid "Enable Lightbox"
+msgstr "Activer la lightbox"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:69
+msgid "Icon Display Position"
+msgstr "Position d’affichage de l’icône"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:77
+msgid "Top Right"
+msgstr "En haut à droite"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:84
+msgid "Top Left"
+msgstr "En haut à gauche"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:105
+msgid "Middle"
+msgstr "Milieu"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:115
+msgid "Lightbox Icon Style"
+msgstr "Style de l’icône de la lightbox"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:125
+msgid "Lightbox Icon Size"
+msgstr "Taille de l’icône de la lightbox"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:168
+msgid "Lightbox Caption"
+msgstr "Légende de la lightbox"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:179
+msgid "Caption Size"
+msgstr "Taille de la légende"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:191
+msgid "Caption Color"
+msgstr "Couleur de la légende"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:203
+msgid "Controls"
+msgstr "Contrôles"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:208
+msgid "Image Counter"
+msgstr "Compteur d’images"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:217
+msgid "Full Screen Button"
+msgstr "Bouton plein écran"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:226
+msgid "More Lightbox Options in Pro"
+msgstr "Plus d’options de lightbox avec Pro"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/Lightbox.jsx:230
+msgid "Richer controls for the full-screen view."
+msgstr "Des commandes plus riches pour l’affichage plein écran."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:11
+msgid "Videos on the Shop page"
+msgstr "Vidéos sur la page boutique"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:15
+msgid "Show featured product videos right on Shop and archive product cards."
+msgstr "Affichez les vidéos mises en avant des produits directement sur les cartes produit de la boutique et des archives."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:20
+msgid "Inline or popup playback"
+msgstr "Lecture intégrée ou en popup"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:21
+msgid "10+ play icon styles"
+msgstr "Plus de 10 styles d’icône de lecture"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/sections/ShopVideo.jsx:23
+msgid "Mobile-optimized playback"
+msgstr "Lecture optimisée pour mobile"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:94
+msgid "Settings panel"
+msgstr "Panneau des réglages"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:101
+msgid "Collapse panel"
+msgstr "Réduire le panneau"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:138
+msgid "Reset Global Settings to Default?"
+msgstr "Rétablir les réglages globaux par défaut ?"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/SettingsPanel/index.jsx:149
+msgid "Every section of the panel goes back to its default values. Nothing changes on your store until you save."
+msgstr "Toutes les sections du panneau reviennent à leurs valeurs par défaut. Rien ne change sur votre boutique tant que vous n’enregistrez pas."
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:64
+msgid "All changes saved"
+msgstr "Toutes les modifications sont enregistrées"
+
+#: build/admin/wcgs-dashboard.js:15 build/admin/wcgs-dashboard.js:52
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:71
+#: src/admin/pages/settings/index.jsx:155
+msgid "Settings sections"
+msgstr "Sections des réglages"
+
+#: build/admin/wcgs-dashboard.js:15
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:78
+msgid "Expand panel"
+msgstr "Déplier le panneau"
+
+#. translators: %d: number of sections.
+#: build/admin/wcgs-dashboard.js:16
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:153
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d section"
+msgstr[1] "%d sections"
+
+#: build/admin/wcgs-dashboard.js:16
+#: src/admin/pages/globalSettings/Sidebar/index.jsx:223
+msgid "Save"
+msgstr "Enregistrer"
+
+#: build/admin/wcgs-dashboard.js:16
+#: src/admin/pages/globalSettings/SplitView/index.jsx:30
+msgid "Per-Product Layout"
+msgstr "Mise en page par produit"
+
+#: build/admin/wcgs-dashboard.js:16
+#: src/admin/pages/globalSettings/SplitView/index.jsx:63
+msgid "Main content"
+msgstr "Contenu principal"
+
+#. translators: %s: layout name.
+#: build/admin/wcgs-dashboard.js:17
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:145
+msgid "Uses %s"
+msgstr "Utilise %s"
+
+#: build/admin/wcgs-dashboard.js:17
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:163
+msgid "Product shown in the preview"
+msgstr "Produit affiché dans l’aperçu"
+
+#: build/admin/wcgs-dashboard.js:17
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:171
+msgid "Choose a product"
+msgstr "Choisir un produit"
+
+#: build/admin/wcgs-dashboard.js:17 build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:191
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:615
+msgid "Search products…"
+msgstr "Rechercher des produits…"
+
+#: build/admin/wcgs-dashboard.js:17
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:195
+msgid "Search products"
+msgstr "Rechercher des produits"
+
+#: build/admin/wcgs-dashboard.js:17
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:206
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#. translators: %s: search text.
+#: build/admin/wcgs-dashboard.js:18
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:255
+msgid "No products match “%s”"
+msgstr "Aucun produit ne correspond à « %s »"
+
+#: build/admin/wcgs-dashboard.js:18
+#: src/admin/pages/globalSettings/LivePreview/ProductPicker.jsx:261
+msgid "No products yet."
+msgstr "Aucun produit pour le moment."
+
+#: build/admin/wcgs-dashboard.js:20
+#: src/admin/pages/globalSettings/LivePreview/Product/index.jsx:170
+msgid "The preview needs your store on the same address as this dashboard. Use View on Site to see the product page."
+msgstr "L’aperçu nécessite que votre boutique soit à la même adresse que ce tableau de bord. Utilisez Voir sur le site pour afficher la page produit."
+
+#: build/admin/wcgs-dashboard.js:20
+#: src/admin/pages/globalSettings/LivePreview/Product/index.jsx:181
+msgid "This product page has no place for the gallery. Use View on Site to see the product page."
+msgstr "Cette page produit n’a pas d’emplacement pour la galerie. Utilisez Voir sur le site pour afficher la page produit."
+
+#: build/admin/wcgs-dashboard.js:20
+#: src/admin/pages/globalSettings/LivePreview/Product/index.jsx:271
+msgid "Product page preview"
+msgstr "Aperçu de la page produit"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/LayoutDrawer.jsx:137
+msgid "Hide layouts"
+msgstr "Masquer les mises en page"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/LayoutDrawer.jsx:143
+msgid "Hide"
+msgstr "Masquer"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/usePreviewData.js:99
+msgid "The preview could not be loaded."
+msgstr "L’aperçu n’a pas pu être chargé."
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:194
+msgid "Add a product with images to preview the gallery here."
+msgstr "Ajoutez un produit avec des images pour prévisualiser la galerie ici."
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:203
+msgid "Add product"
+msgstr "Ajouter un produit"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:186
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:302
+msgid "Try again"
+msgstr "Réessayer"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:232
+msgid "Sample product ·"
+msgstr "Produit d’exemple ·"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:240
+msgid "Assign products"
+msgstr "Attribuer des produits"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:245
+msgid "to preview them here"
+msgstr "pour les prévisualiser ici"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:267
+msgid "View on Site"
+msgstr "Voir sur le site"
+
+#: build/admin/wcgs-dashboard.js:21
+#: src/admin/pages/globalSettings/LivePreview/index.jsx:292
+msgid "Updating preview…"
+msgstr "Mise à jour de l’aperçu…"
+
+#: build/admin/wcgs-dashboard.js:21 build/admin/wcgs-dashboard.js:41
+#: build/admin/wcgs-dashboard.js:52 src/admin/pages/globalSettings/index.jsx:45
+#: src/admin/pages/perProductLayout/LayoutEditor.jsx:98
+#: src/admin/pages/settings/index.jsx:226
+msgid "Save your changes?"
+msgstr "Enregistrer vos modifications ?"
+
+#. translators: %s: "3 unsaved changes".
+#: build/admin/wcgs-dashboard.js:22 src/admin/pages/globalSettings/index.jsx:51
+msgid "You have %s in Global Settings. Save them before leaving, or discard them."
+msgstr "Vous avez %s dans les réglages globaux. Enregistrez-les avant de quitter, ou abandonnez-les."
+
+#. translators: %d: number of unsaved changes.
+#: build/admin/wcgs-dashboard.js:23 build/admin/wcgs-dashboard.js:43
+#: build/admin/wcgs-dashboard.js:52 src/admin/pages/globalSettings/index.jsx:57
+#: src/admin/pages/perProductLayout/LayoutEditor.jsx:110
+#: src/admin/pages/settings/index.jsx:82
+msgid "%d unsaved change"
+msgid_plural "%d unsaved changes"
+msgstr[0] "%d modification non enregistrée"
+msgstr[1] "%d modifications non enregistrées"
+
+#: build/admin/wcgs-dashboard.js:23 build/admin/wcgs-dashboard.js:43
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/globalSettings/index.jsx:66
+#: src/admin/pages/perProductLayout/LayoutEditor.jsx:119
+#: src/admin/pages/settings/index.jsx:238
+msgid "Save & Leave"
+msgstr "Enregistrer et quitter"
+
+#: build/admin/wcgs-dashboard.js:23 build/admin/wcgs-dashboard.js:43
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/globalSettings/index.jsx:70
+#: src/admin/pages/perProductLayout/LayoutEditor.jsx:123
+#: src/admin/pages/settings/index.jsx:242
+msgid "Discard"
+msgstr "Abandonner"
+
+#: build/admin/wcgs-dashboard.js:23
+#: src/admin/pages/perProductLayout/EmptyState.jsx:49
+msgid "Create Different Galleries for Different Products"
+msgstr "Créez des galeries différentes pour différents produits"
+
+#: build/admin/wcgs-dashboard.js:23
+#: src/admin/pages/perProductLayout/EmptyState.jsx:55
+msgid "Give specific products or categories their own gallery style."
+msgstr "Donnez à certains produits ou catégories leur propre style de galerie."
+
+#: build/admin/wcgs-dashboard.js:23
+#: src/admin/pages/perProductLayout/EmptyState.jsx:60
+msgid "Everything else keeps your Global Settings."
+msgstr "Tout le reste conserve vos réglages globaux."
+
+#: build/admin/wcgs-dashboard.js:23 build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/EmptyState.jsx:71
+#: src/admin/pages/perProductLayout/LayoutList.jsx:295
+msgid "Create New Layout"
+msgstr "Créer une mise en page"
+
+#: build/admin/wcgs-dashboard.js:23
+#: src/admin/pages/perProductLayout/EmptyState.jsx:81
+#: src/admin/pages/perProductLayout/EmptyState.jsx:88
+msgid "Watch Video"
+msgstr "Voir la vidéo"
+
+#: build/admin/wcgs-dashboard.js:23
+#: src/admin/pages/perProductLayout/EmptyState.jsx:112
+msgid "How to Create Custom Gallery Layouts for Specific Products and Categories"
+msgstr "Comment créer des mises en page de galerie personnalisées pour certains produits et catégories"
+
+#. translators: %d: number of further categories.
+#: build/admin/wcgs-dashboard.js:24
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:47
+msgctxt "categories"
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d autre"
+msgstr[1] "+%d autres"
+
+#. translators: %d: number of further products.
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:58
+msgctxt "products"
+msgid "+%d more"
+msgid_plural "+%d more"
+msgstr[0] "+%d autre"
+msgstr[1] "+%d autres"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/utils.js:146
+msgid "Categories:"
+msgstr "Catégories :"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/utils.js:155
+msgid "Products:"
+msgstr "Produits :"
+
+#: build/admin/wcgs-dashboard.js:25 build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:604
+#: src/admin/pages/perProductLayout/utils.js:164
+msgid "Excluded:"
+msgstr "Exclus :"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:145
+msgid "Inactive"
+msgstr "Inactive"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:146
+msgid "Click to activate"
+msgstr "Cliquer pour activer"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:149
+msgid "Draft"
+msgstr "Brouillon"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:150
+msgid "Assign products or categories to activate"
+msgstr "Attribuez des produits ou des catégories pour l’activer"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:156
+msgid "Pro Only"
+msgstr "Pro uniquement"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:157
+msgid "The free version applies only the first layout"
+msgstr "La version gratuite n’applique que la première mise en page"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:162
+msgid "Active"
+msgstr "Active"
+
+#: build/admin/wcgs-dashboard.js:25
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:163
+msgid "Click to deactivate"
+msgstr "Cliquer pour désactiver"
+
+#. translators: %s: layout name.
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:201
+msgid "Select %s"
+msgstr "Sélectionner %s"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:215
+msgid "Drag to reorder"
+msgstr "Glisser pour réorganiser"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:251
+msgid "Not assigned"
+msgstr "Non attribuée"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:290
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:294
+msgid "More actions"
+msgstr "Plus d’actions"
+
+#: build/admin/wcgs-dashboard.js:26 build/admin/wcgs-dashboard.js:30
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/perProductLayout/LayoutList.jsx:398
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:325
+#: src/admin/pages/settings/ImportExportTab.jsx:158
+msgid "Export"
+msgstr "Exporter"
+
+#: build/admin/wcgs-dashboard.js:26 build/admin/wcgs-dashboard.js:30
+#: build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/LayoutList.jsx:409
+#: src/admin/pages/perProductLayout/LayoutList.jsx:601
+#: src/admin/pages/perProductLayout/LayoutRow.jsx:334
+msgid "Delete"
+msgstr "Supprimer"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutList.jsx:46
+msgid "Create Unlimited Per-Product Layouts"
+msgstr "Créez un nombre illimité de mises en page par produit"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutList.jsx:53
+msgid "Free includes one per-product layout. Upgrade to give every product and category its own gallery."
+msgstr "La version gratuite inclut une mise en page par produit. Passez à la version supérieure pour donner à chaque produit et à chaque catégorie sa propre galerie."
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutList.jsx:60
+msgid "Unlimited layouts"
+msgstr "Mises en page illimitées"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutList.jsx:61
+msgid "Assign to any product or category"
+msgstr "Attribution à n’importe quel produit ou catégorie"
+
+#: build/admin/wcgs-dashboard.js:26
+#: src/admin/pages/perProductLayout/LayoutList.jsx:65
+msgid "Duplicate & bulk actions"
+msgstr "Duplication et actions groupées"
+
+#. translators: %s: file name.
+#: build/admin/wcgs-dashboard.js:27 build/admin/wcgs-dashboard.js:47
+#: src/admin/pages/perProductLayout/LayoutList.jsx:176
+#: src/admin/pages/settings/ImportExportTab.jsx:140
+msgid "Downloaded %s"
+msgstr "%s téléchargé"
+
+#: build/admin/wcgs-dashboard.js:27 build/admin/wcgs-dashboard.js:47
+#: src/admin/pages/perProductLayout/LayoutList.jsx:185
+#: src/admin/pages/settings/ImportExportTab.jsx:149
+msgid "Export failed."
+msgstr "Échec de l’export."
+
+#. translators: %d: number of layouts.
+#: build/admin/wcgs-dashboard.js:28
+#: src/admin/pages/perProductLayout/LayoutList.jsx:250
+msgid "%d layout"
+msgid_plural "%d layouts"
+msgstr[0] "%d mise en page"
+msgstr[1] "%d mises en page"
+
+#. translators: %d: number of active layouts.
+#: build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/LayoutList.jsx:259
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d active"
+msgstr[1] "%d actives"
+
+#: build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/LayoutList.jsx:280
+msgid "Custom galleries for specific products and categories."
+msgstr "Galeries personnalisées pour certains produits et catégories."
+
+#: build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/LayoutList.jsx:289
+#: src/admin/pages/perProductLayout/LayoutList.jsx:333
+msgid "Free includes one per-product layout"
+msgstr "La version gratuite inclut une mise en page par produit"
+
+#: build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/LayoutList.jsx:319
+msgid "Search layouts…"
+msgstr "Rechercher des mises en page…"
+
+#: build/admin/wcgs-dashboard.js:29
+#: src/admin/pages/perProductLayout/LayoutList.jsx:323
+msgid "Search layouts"
+msgstr "Rechercher des mises en page"
+
+#: build/admin/wcgs-dashboard.js:29 build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/perProductLayout/LayoutList.jsx:341
+#: src/admin/pages/settings/ImportExportTab.jsx:343
+msgid "Import"
+msgstr "Importer"
+
+#. translators: %d: number of selected layouts.
+#. translators: %d: number of picked items.
+#. translators: %d: number of selected plugins.
+#: build/admin/wcgs-dashboard.js:30 build/admin/wcgs-dashboard.js:39
+#: build/admin/wcgs-dashboard.js:54
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:838
+#: src/admin/pages/perProductLayout/LayoutList.jsx:356
+#: src/admin/pages/wizard/PluginsStep.jsx:75
+msgid "%d selected"
+msgid_plural "%d selected"
+msgstr[0] "%d sélectionné(e)"
+msgstr[1] "%d sélectionné(e)s"
+
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:383
+msgid "Deactivate"
+msgstr "Désactiver"
+
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:417
+msgid "Clear Selection"
+msgstr "Effacer la sélection"
+
+#: build/admin/wcgs-dashboard.js:30 build/admin/wcgs-dashboard.js:55
+#: src/admin/pages/perProductLayout/LayoutList.jsx:437
+#: src/admin/pages/perProductLayout/LayoutList.jsx:441
+#: src/admin/pages/wizard/PluginsStep.jsx:128
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:471
+msgid "Assigned To"
+msgstr "Attribuée à"
+
+#: build/admin/wcgs-dashboard.js:30 build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:37
+#: src/admin/pages/perProductLayout/LayoutList.jsx:477
+msgid "Products"
+msgstr "Produits"
+
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:483
+msgid "Status"
+msgstr "État"
+
+#: build/admin/wcgs-dashboard.js:30
+#: src/admin/pages/perProductLayout/LayoutList.jsx:486
+msgid "Updated"
+msgstr "Mis à jour"
+
+#. translators: %s: search text.
+#: build/admin/wcgs-dashboard.js:31
+#: src/admin/pages/perProductLayout/LayoutList.jsx:561
+msgid "No layouts match “%s”."
+msgstr "Aucune mise en page ne correspond à « %s »."
+
+#: build/admin/wcgs-dashboard.js:31
+#: src/admin/pages/perProductLayout/LayoutList.jsx:584
+msgid "Delete this layout?"
+msgstr "Supprimer cette mise en page ?"
+
+#. translators: %d: number of layouts.
+#: build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/LayoutList.jsx:590
+msgid "Delete %d layouts?"
+msgstr "Supprimer %d mises en page ?"
+
+#: build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/LayoutList.jsx:597
+msgid "Products using it go back to your Global Settings. The layout is moved to the trash."
+msgstr "Les produits qui l’utilisent reviennent à vos réglages globaux. La mise en page est déplacée dans la corbeille."
+
+#: build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:33
+msgid "Categories"
+msgstr "Catégories"
+
+#: build/admin/wcgs-dashboard.js:32
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:41
+msgid "Exclude"
+msgstr "Exclure"
+
+#. translators: %s: layout name.
+#: build/admin/wcgs-dashboard.js:34 build/admin/wcgs-dashboard.js:35
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:518
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:542
+msgid "Assigned to %s"
+msgstr "Attribué à %s"
+
+#: build/admin/wcgs-dashboard.js:35
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:552
+msgid "Product"
+msgstr "Produit"
+
+#. translators: %s: layout name.
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:574
+msgid "Excluded in %s"
+msgstr "Exclu dans %s"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:592
+msgid "Category:"
+msgstr "Catégorie :"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:598
+msgid "Product:"
+msgstr "Produit :"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:610
+msgid "Search categories…"
+msgstr "Rechercher des catégories…"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:620
+msgid "Search products to exclude…"
+msgstr "Rechercher des produits à exclure…"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:646
+msgid "Assign Layout"
+msgstr "Attribuer la mise en page"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:652
+msgid "Select the categories or specific products where this layout will appear."
+msgstr "Sélectionnez les catégories ou les produits spécifiques où cette mise en page apparaîtra."
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:750
+msgid "Show only not excluded"
+msgstr "Afficher uniquement les non exclus"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:754
+msgid "Show only unassigned"
+msgstr "Afficher uniquement les non attribués"
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:767
+msgid "Selected products never use this layout, even when their category is assigned."
+msgstr "Les produits sélectionnés n’utilisent jamais cette mise en page, même si leur catégorie est attribuée."
+
+#: build/admin/wcgs-dashboard.js:36
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:789
+msgid "Loading more products…"
+msgstr "Chargement d’autres produits…"
+
+#. translators: 1: products listed, 2: products found.
+#: build/admin/wcgs-dashboard.js:37
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:799
+msgid "Showing %1$s of %2$s"
+msgstr "%1$s affichés sur %2$s"
+
+#. translators: %s: search text.
+#: build/admin/wcgs-dashboard.js:38
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:812
+msgid "Nothing matches “%s”."
+msgstr "Rien ne correspond à « %s »."
+
+#. translators: %s: number of products.
+#: build/admin/wcgs-dashboard.js:40
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:848
+msgid "≈ %s product"
+msgid_plural "≈ %s products"
+msgstr[0] "≈ %s produit"
+msgstr[1] "≈ %s produits"
+
+#: build/admin/wcgs-dashboard.js:41
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:926
+msgid "Clear All"
+msgstr "Tout effacer"
+
+#: build/admin/wcgs-dashboard.js:41
+#: src/admin/pages/perProductLayout/AssignDrawer.jsx:936
+msgid "Done"
+msgstr "Terminé"
+
+#. translators: %s: "3 unsaved changes".
+#: build/admin/wcgs-dashboard.js:42
+#: src/admin/pages/perProductLayout/LayoutEditor.jsx:104
+msgid "You have %s in this layout. Save them before leaving, or discard them."
+msgstr "Vous avez %s dans cette mise en page. Enregistrez-les avant de quitter, ou abandonnez-les."
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:13
+msgid "FancyBox CSS"
+msgstr "CSS FancyBox"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:17
+msgid "FancyBox JS"
+msgstr "JS FancyBox"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:21
+msgid "Swiper CSS"
+msgstr "CSS Swiper"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:25
+msgid "Swiper JS"
+msgstr "JS Swiper"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:29
+msgid "VideoJS CSS"
+msgstr "CSS VideoJS"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:33
+msgid "VideoJS JS"
+msgstr "JS VideoJS"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:62
+msgid "Click to copy"
+msgstr "Cliquer pour copier"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/AdvancedTab.jsx:89
+msgid "Copied"
+msgstr "Copié"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:148
+msgid "Delete Reno Product Gallery Data on Uninstall?"
+msgstr "Supprimer les données de Reno Product Gallery à la désinstallation ?"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:154
+msgid "If you delete Reno Product Gallery from the Plugins page, these will be removed permanently:"
+msgstr "Si vous supprimez Reno Product Gallery depuis la page Extensions, les éléments suivants seront définitivement supprimés :"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:161
+msgid "• Global Settings and Settings"
+msgstr "• Réglages globaux et réglages"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:167
+msgid "• Per-Product Layouts and their assignments"
+msgstr "• Mises en page par produit et leurs attributions"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:173
+msgid "• Variation galleries and videos added to products"
+msgstr "• Galeries de variation et vidéos ajoutées aux produits"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:180
+msgid "Deactivating the plugin won’t delete anything. This only happens on delete."
+msgstr "Désactiver l’extension ne supprime rien. Cela ne se produit qu’à la suppression."
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:193
+msgid "Keep My Data"
+msgstr "Conserver mes données"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:203
+msgid "Yes, Turn On"
+msgstr "Oui, activer"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:229
+msgid "Shortcode"
+msgstr "Code court"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:235
+msgid "If Reno Product Gallery doesn’t show automatically on product pages built with a page builder (Divi, Elementor, Bricks Builder, etc.), add this shortcode manually to display it."
+msgstr "Si Reno Product Gallery ne s’affiche pas automatiquement sur les pages produit créées avec un constructeur de pages (Divi, Elementor, Bricks Builder, etc.), ajoutez manuellement ce code court pour l’afficher."
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:245
+msgid "See Instructions"
+msgstr "Voir les instructions"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:258
+msgid "Data & Privacy"
+msgstr "Données et confidentialité"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:261
+#: src/admin/pages/settings/AdvancedTab.jsx:274
+msgid "Clean Up Data on Deletion"
+msgstr "Nettoyer les données à la suppression"
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:265
+msgid "When on, deleting Reno from the Plugins page also removes its settings and layouts. Leave it off if you might reinstall later."
+msgstr "Si cette option est activée, supprimer Reno depuis la page Extensions supprime aussi ses réglages et ses mises en page. Laissez-la désactivée si vous pensez le réinstaller plus tard."
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:287
+msgid "Turn a file off only if your theme or another plugin already loads it. Turning off a needed file can break the gallery, lightbox or video player."
+msgstr "Ne désactivez un fichier que si votre thème ou une autre extension le charge déjà. Désactiver un fichier nécessaire peut casser la galerie, la lightbox ou le lecteur vidéo."
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/AdvancedTab.jsx:292
+msgid "Assets (Styles & Scripts)"
+msgstr "Ressources (styles et scripts)"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/SpeedTab.jsx:11
+msgid "Lightbox (PhotoSwipe)"
+msgstr "Lightbox (PhotoSwipe)"
+
+#: build/admin/wcgs-dashboard.js:43 build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/settings/SpeedTab.jsx:13
+#: src/admin/pages/wizard/constants.js:31
+msgid "Zoom"
+msgstr "Zoom"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/SpeedTab.jsx:16
+msgid "Slider (FlexSlider)"
+msgstr "Diaporama (FlexSlider)"
+
+#: build/admin/wcgs-dashboard.js:43 src/admin/pages/settings/SpeedTab.jsx:20
+msgid "Enter handles separated by commas. Applies to product pages only."
+msgstr "Saisissez des identifiants séparés par des virgules. S’applique uniquement aux pages produit."
+
+#: build/admin/wcgs-dashboard.js:43
+#: src/admin/pages/settings/MigrationTab.jsx:61
+msgid "Migration failed."
+msgstr "Échec de la migration."
+
+#. translators: %s: plugin author.
+#: build/admin/wcgs-dashboard.js:44
+#: src/admin/pages/settings/MigrationTab.jsx:79
+msgid "by %s"
+msgstr "par %s"
+
+#: build/admin/wcgs-dashboard.js:44
+#: src/admin/pages/settings/MigrationTab.jsx:94
+msgid "Migrate Now"
+msgstr "Migrer maintenant"
+
+#. translators: %d: percent done.
+#: build/admin/wcgs-dashboard.js:45
+#: src/admin/pages/settings/MigrationTab.jsx:109
+msgid "Migrating… %d%%"
+msgstr "Migration… %d%%"
+
+#. translators: %d: number of migrated products.
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/MigrationTab.jsx:130
+msgid "%d product migrated"
+msgid_plural "%d products migrated"
+msgstr[0] "%d produit migré"
+msgstr[1] "%d produits migrés"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/MigrationTab.jsx:150
+msgid "Run Again"
+msgstr "Relancer"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:18
+msgid "All Product Layouts"
+msgstr "Toutes les mises en page produit"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:22
+msgid "Specific Product Layouts"
+msgstr "Mises en page de produits spécifiques"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:161
+#: src/admin/pages/settings/ImportExportTab.jsx:179
+msgid "What to Export"
+msgstr "Éléments à exporter"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:165
+msgid "Choose which parts of your setup go into the file. Product media like videos stay with each product and aren’t exported."
+msgstr "Choisissez les parties de votre configuration à inclure dans le fichier. Les médias des produits, comme les vidéos, restent liés à chaque produit et ne sont pas exportés."
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:194
+msgid "Select layouts"
+msgstr "Sélectionner des mises en page"
+
+#: build/admin/wcgs-dashboard.js:46
+#: src/admin/pages/settings/ImportExportTab.jsx:201
+msgid "There are no layouts yet."
+msgstr "Il n’y a encore aucune mise en page."
+
+#: build/admin/wcgs-dashboard.js:47
+#: src/admin/pages/settings/ImportExportTab.jsx:223
+msgid "Export as JSON"
+msgstr "Exporter en JSON"
+
+#. translators: %d: number of layouts in the file.
+#: build/admin/wcgs-dashboard.js:48
+#: src/admin/pages/settings/ImportExportTab.jsx:68
+msgid "1 new (the first of %d, the free version includes one layout)"
+msgstr "1 nouvelle (la première sur %d ; la version gratuite inclut une mise en page)"
+
+#: build/admin/wcgs-dashboard.js:48
+#: src/admin/pages/settings/ImportExportTab.jsx:74
+msgid "1 new"
+msgstr "1 nouvelle"
+
+#. translators: %d: number of settings.
+#: build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/settings/ImportExportTab.jsx:90
+msgid "%d setting updated"
+msgid_plural "%d settings updated"
+msgstr[0] "%d réglage mis à jour"
+msgstr[1] "%d réglages mis à jour"
+
+#: build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/settings/ImportExportTab.jsx:294
+msgid "The file could not be read."
+msgstr "Le fichier n’a pas pu être lu."
+
+#: build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/settings/ImportExportTab.jsx:346
+msgid "Import File"
+msgstr "Importer un fichier"
+
+#: build/admin/wcgs-dashboard.js:49
+#: src/admin/pages/settings/ImportExportTab.jsx:347
+msgid "Use a .json file exported from Reno Product Gallery. You’ll see what changes before anything is imported."
+msgstr "Utilisez un fichier .json exporté depuis Reno Product Gallery. Vous verrez ce qui change avant toute importation."
+
+#. translators: %d: file size in bytes.
+#: build/admin/wcgs-dashboard.js:50
+#: src/admin/pages/settings/ImportExportTab.jsx:33
+msgid "%d B"
+msgstr "%d o"
+
+#. translators: %s: file size in kilobytes.
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:38
+msgid "%s KB"
+msgstr "%s Ko"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:383
+#: src/admin/pages/settings/ImportExportTab.jsx:387
+msgid "Remove file"
+msgstr "Retirer le fichier"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:423
+msgid "Drop a .json file here or"
+msgstr "Déposez un fichier .json ici ou"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:428
+msgid "browse"
+msgstr "parcourez vos fichiers"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:435
+msgid "Only files exported from Reno Product Gallery"
+msgstr "Uniquement les fichiers exportés depuis Reno Product Gallery"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:452
+msgid "What Will Change"
+msgstr "Ce qui va changer"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:456
+msgid "A preview of the file’s contents. Nothing changes until you click Import."
+msgstr "Un aperçu du contenu du fichier. Rien ne change tant que vous ne cliquez pas sur Importer."
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:332
+msgid "Import failed."
+msgstr "Échec de l’import."
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/ImportExportTab.jsx:484
+msgid "Import Settings"
+msgstr "Importer les réglages"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:39
+msgid "See speed guide"
+msgstr "Voir le guide de vitesse"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:45
+msgid "Make your product pages load faster by controlling which files Reno Product Gallery loads. For the best results, also follow your caching plugin’s recommendations."
+msgstr "Accélérez le chargement de vos pages produit en contrôlant les fichiers que Reno Product Gallery charge. Pour de meilleurs résultats, suivez aussi les recommandations de votre extension de cache."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:52
+#: src/admin/pages/settings/SpeedTab.jsx:68
+msgid "Lazy Load the Gallery"
+msgstr "Chargement différé de la galerie"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:56
+msgid "Loads the gallery only when it scrolls into view, so the rest of the page appears faster. Best for galleries placed below the fold."
+msgstr "Charge la galerie uniquement lorsqu’elle devient visible, pour que le reste de la page s’affiche plus vite. Idéal pour les galeries placées sous la ligne de flottaison."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:76
+#: src/admin/pages/settings/SpeedTab.jsx:92
+msgid "Cache Gallery Images"
+msgstr "Mettre en cache les images de la galerie"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:80
+msgid "Saves each product’s gallery so it isn’t rebuilt on every visit. After editing a gallery, clear your site cache to see the changes."
+msgstr "Enregistre la galerie de chaque produit pour qu’elle ne soit pas reconstruite à chaque visite. Après avoir modifié une galerie, videz le cache de votre site pour voir les changements."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:104
+msgid "Clearing…"
+msgstr "Vidage…"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:108
+msgid "Clear Cache"
+msgstr "Vider le cache"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:116
+msgid "Remove WooCommerce Gallery Scripts"
+msgstr "Retirer les scripts de galerie WooCommerce"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:120
+msgid "Reno replaces WooCommerce’s own gallery, so these files load for nothing. Keep one only if another plugin needs it."
+msgstr "Reno remplace la galerie de WooCommerce : ces fichiers se chargent donc pour rien. N’en conservez un que si une autre extension en a besoin."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:135
+#: src/admin/pages/settings/SpeedTab.jsx:155
+msgid "Remove CSS Files"
+msgstr "Retirer des fichiers CSS"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:139
+msgid "Stops other themes or plugins from loading stylesheets you don’t need on product pages. Use the file’s handle name, not its URL."
+msgstr "Empêche d’autres thèmes ou extensions de charger des feuilles de style inutiles sur les pages produit. Utilisez l’identifiant du fichier, pas son URL."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:150
+msgid "e.g. theme-style, plugin-style-xyz"
+msgstr "ex. theme-style, plugin-style-xyz"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:162
+#: src/admin/pages/settings/SpeedTab.jsx:182
+msgid "Remove JavaScript Files"
+msgstr "Retirer des fichiers JavaScript"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:166
+msgid "Stops other themes or plugins from loading scripts you don’t need on product pages. Removing a needed script can break features, so test after saving."
+msgstr "Empêche d’autres thèmes ou extensions de charger des scripts inutiles sur les pages produit. Retirer un script nécessaire peut casser des fonctionnalités : testez après l’enregistrement."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/SpeedTab.jsx:177
+msgid "e.g. theme-script, plugin-script-xyz"
+msgstr "ex. theme-script, plugin-script-xyz"
+
+#: build/admin/wcgs-dashboard.js:51
+#: src/admin/pages/settings/MigrationTab.jsx:174
+msgid "Bring your galleries from another plugin into Reno Product Gallery. Your original data stays untouched."
+msgstr "Importez vos galeries d’une autre extension dans Reno Product Gallery. Vos données d’origine restent intactes."
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/CodeTab.jsx:62
+msgid "Additional CSS"
+msgstr "CSS additionnel"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/CodeTab.jsx:73
+msgid "Additional JS"
+msgstr "JS additionnel"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/CodeTab.jsx:81
+msgid "// runs after gallery init"
+msgstr "// s’exécute après l’initialisation de la galerie"
+
+#: build/admin/wcgs-dashboard.js:51 src/admin/pages/settings/CodeTab.jsx:89
+msgid "Only administrators who can post unfiltered HTML can change this script."
+msgstr "Seuls les administrateurs autorisés à publier du HTML non filtré peuvent modifier ce script."
+
+#: build/admin/wcgs-dashboard.js:52 src/admin/pages/settings/index.jsx:205
+msgid "Reset Settings to Default?"
+msgstr "Rétablir les réglages par défaut ?"
+
+#: build/admin/wcgs-dashboard.js:52 src/admin/pages/settings/index.jsx:209
+msgid "All sections in Settings go back to their default values. Nothing changes on your store until you save."
+msgstr "Toutes les sections des réglages reviennent à leurs valeurs par défaut. Rien ne change sur votre boutique tant que vous n’enregistrez pas."
+
+#. translators: %s: "3 unsaved changes".
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/settings/index.jsx:232
+msgid "You have %s in Settings. Save them before leaving, or discard them."
+msgstr "Vous avez %s dans les réglages. Enregistrez-les avant de quitter, ou abandonnez-les."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:127
+#: src/admin/pages/wizard/addons.js:42
+msgid "Smart Variation Swatches"
+msgstr "Smart Variation Swatches"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:46
+msgid "Color, image and label swatches. A swatch click switches the gallery images."
+msgstr "Échantillons de couleur, d’image et de libellé. Un clic sur un échantillon change les images de la galerie."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:56
+msgid "ShapedRecommend"
+msgstr "ShapedRecommend"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:57
+msgid "Related and frequently bought together products on product and cart pages."
+msgstr "Produits associés et fréquemment achetés ensemble sur les pages produit et panier."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:67
+msgid "ShapedCart"
+msgstr "ShapedCart"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:68
+msgid "A slide-out cart so shoppers keep browsing after adding to cart."
+msgstr "Un panier coulissant pour que les clients continuent leurs achats après un ajout au panier."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:78
+msgid "Product Tabs for WooCommerce"
+msgstr "Product Tabs for WooCommerce"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:82
+msgid "Custom tabs for specs, size guides, shipping info and FAQs."
+msgstr "Onglets personnalisés pour les caractéristiques, guides des tailles, infos de livraison et FAQ."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:147
+msgid "The plugin was installed but could not be activated."
+msgstr "L’extension a été installée mais n’a pas pu être activée."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/addons.js:160
+msgid "The plugin could not be installed."
+msgstr "L’extension n’a pas pu être installée."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/atoms.jsx:87
+#: src/admin/pages/wizard/WelcomeStep.jsx:115
+msgid "Color:"
+msgstr "Couleur :"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/atoms.jsx:88
+msgid "Size:"
+msgstr "Taille :"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:234
+msgid "Green / Navy"
+msgstr "Vert / Bleu marine"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:67
+#: src/admin/pages/swatches/FeatureTour.jsx:239
+#: src/admin/pages/swatches/FeatureTour.jsx:303
+msgid "Burgundy"
+msgstr "Bordeaux"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:397
+msgid "Color swatches"
+msgstr "Échantillons de couleur"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:398
+msgid "Solid or two-tone colors in place of dropdowns."
+msgstr "Couleurs unies ou bicolores à la place des menus déroulants."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:22
+msgid "Before"
+msgstr "Avant"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:25
+msgid "Choose an option"
+msgstr "Choisir une option"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:37
+msgid "After"
+msgstr "Après"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:41
+#: src/admin/pages/swatches/FeatureTour.jsx:66
+#: src/admin/pages/swatches/FeatureTour.jsx:295
+#: src/admin/pages/swatches/HeroMock.jsx:62
+msgid "Forest"
+msgstr "Vert forêt"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:405
+msgid "Image swatches"
+msgstr "Échantillons d’image"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:406
+msgid "Use product photos as the swatch itself."
+msgstr "Utilisez les photos du produit comme échantillon."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:68
+#: src/admin/pages/swatches/FeatureTour.jsx:365
+msgid "Navy"
+msgstr "Bleu marine"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/FeatureTour.jsx:69
+msgid "Stone"
+msgstr "Pierre"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:413
+msgid "Label and button swatches"
+msgstr "Échantillons de libellé et de bouton"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:417
+msgid "Sizes, fits and materials as tap-ready buttons."
+msgstr "Tailles, coupes et matières sous forme de boutons faciles à toucher."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:104
+msgid "Fit:"
+msgstr "Coupe :"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:105
+#: src/admin/pages/swatches/FeatureTour.jsx:112
+msgid "Regular"
+msgstr "Standard"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:109
+msgid "Slim"
+msgstr "Ajustée"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:115
+msgid "Relaxed"
+msgstr "Ample"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:121
+msgid "Material:"
+msgstr "Matière :"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:122
+#: src/admin/pages/swatches/FeatureTour.jsx:129
+msgid "Fleece"
+msgstr "Polaire"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:126
+msgid "Cotton"
+msgstr "Coton"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:132
+msgid "Shell"
+msgstr "Coupe-vent"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:424
+msgid "Swatches on the Shop page"
+msgstr "Échantillons sur la page boutique"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:428
+msgid "Shoppers preview colors right on product cards."
+msgstr "Les clients voient les couleurs directement sur les cartes produit."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:143
+msgid "Course Anorak"
+msgstr "Course Anorak"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:149
+msgid "Clima Shell"
+msgstr "Clima Shell"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:155
+msgid "Half-Zip Pullover"
+msgstr "Pull demi-zip"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:435
+msgid "Out-of-stock handling"
+msgstr "Gestion des ruptures de stock"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:436
+msgid "Unavailable options are crossed out or hidden."
+msgstr "Les options indisponibles sont barrées ou masquées."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:200
+msgid "Crossed out"
+msgstr "Barré"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:217
+msgid "Hidden"
+msgstr "Masqué"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:443
+msgid "Synced with your gallery"
+msgstr "Synchronisé avec votre galerie"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:447
+msgid "A swatch click switches Reno Product Gallery images."
+msgstr "Un clic sur un échantillon change les images de Reno Product Gallery."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:281
+msgid "Pick a color. The gallery switches to its photos."
+msgstr "Choisissez une couleur. La galerie affiche ses photos."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:454
+msgid "Tooltips on hover"
+msgstr "Infobulles au survol"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:455
+msgid "Show the variant name or a photo preview above each swatch."
+msgstr "Affichez le nom de la variante ou un aperçu photo au-dessus de chaque échantillon."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:462
+msgid "Shapes and sizes"
+msgstr "Formes et tailles"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:463
+msgid "Circle, rounded or square swatches at any size."
+msgstr "Échantillons ronds, arrondis ou carrés, de toutes les tailles."
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:343
+#: src/admin/pages/wizard/WelcomeStep.jsx:141
+msgid "Size"
+msgstr "Taille"
+
+#: build/admin/wcgs-dashboard.js:53 build/admin/wcgs-dashboard.js:55
+#: src/admin/pages/swatches/FeatureTour.jsx:389
+#: src/admin/pages/swatches/FeatureTour.jsx:470
+#: src/admin/pages/wizard/PluginsStep.jsx:124
+msgid "Clear selection"
+msgstr "Effacer la sélection"
+
+#: build/admin/wcgs-dashboard.js:53
+#: src/admin/pages/swatches/FeatureTour.jsx:471
+msgid "One tap resets every chosen option."
+msgstr "Un simple appui réinitialise toutes les options choisies."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/HeroMock.jsx:50
+msgid "Course Control Anorak"
+msgstr "Course Control Anorak"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/HeroMock.jsx:86
+msgid "Style:"
+msgstr "Style :"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/HeroMock.jsx:90
+msgid "Front"
+msgstr "Devant"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/HeroMock.jsx:126
+#: src/admin/pages/wizard/WelcomeStep.jsx:159
+#: src/admin/pages/wizard/WelcomeStep.jsx:253
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:44
+msgid "Get Smart Swatches"
+msgstr "Obtenir Smart Swatches"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:52
+msgid "Open Smart Swatches"
+msgstr "Ouvrir Smart Swatches"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:61
+msgid "Install Smart Swatches"
+msgstr "Installer Smart Swatches"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:68
+msgid "Activating…"
+msgstr "Activation…"
+
+#: build/admin/wcgs-dashboard.js:53 build/admin/wcgs-dashboard.js:55
+#: src/admin/pages/swatches/index.jsx:69 src/admin/pages/wizard/index.jsx:426
+#: src/admin/pages/wizard/PluginsStep.jsx:195
+msgid "Installing…"
+msgstr "Installation…"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:71
+msgid "Activate Smart Swatches"
+msgstr "Activer Smart Swatches"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:121
+msgid "Free plugin"
+msgstr "Extension gratuite"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:133
+msgid "A free plugin that turns WooCommerce variation dropdowns into color, image and label swatches. Shoppers see every option up front and pick faster."
+msgstr "Une extension gratuite qui transforme les menus déroulants des variations WooCommerce en échantillons de couleur, d’image et de libellé. Les clients voient toutes les options d’emblée et choisissent plus vite."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:151
+msgid "See Live Demo →"
+msgstr "Voir la démo en direct →"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:169
+msgid "Show every option. Sell every variant."
+msgstr "Montrez chaque option. Vendez chaque variante."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/swatches/index.jsx:175
+msgid "Replace clunky dropdowns with swatches shoppers read at a glance. Works with your theme and any variable product. No code."
+msgstr "Remplacez les menus déroulants peu pratiques par des échantillons que les clients comprennent d’un coup d’œil. Compatible avec votre thème et tout produit variable. Sans code."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:93
+msgid "Basketball"
+msgstr "Basketball"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:99
+#: src/admin/pages/wizard/WelcomeStep.jsx:236
+msgid "KD17 Multi-Colour"
+msgstr "KD17 Multicolore"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:108
+msgid "4.8 · 126 reviews"
+msgstr "4,8 · 126 avis"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:117
+msgid "Multi-Colour"
+msgstr "Multicolore"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:180
+msgid "STORE"
+msgstr "BOUTIQUE"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:281
+msgid "Product Pages That Show Off Every Detail"
+msgstr "Des pages produit qui mettent en valeur chaque détail"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:287
+msgid "Beautiful gallery layouts, zoom, lightbox and video for your WooCommerce store. Set up the basics in under a minute."
+msgstr "De superbes mises en page de galerie, le zoom, la lightbox et la vidéo pour votre boutique WooCommerce. Configurez l’essentiel en moins d’une minute."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:300
+msgid "Set Up My Gallery"
+msgstr "Configurer ma galerie"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/WelcomeStep.jsx:311
+msgid "Skip setup"
+msgstr "Passer la configuration"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/LayoutStep.jsx:19
+msgid "Choose Your Gallery Layout"
+msgstr "Choisissez la mise en page de votre galerie"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/LayoutStep.jsx:23
+msgid "Pick how images appear on your product pages. Later you can give specific products their own layout."
+msgstr "Choisissez comment les images apparaissent sur vos pages produit. Vous pourrez ensuite attribuer à certains produits leur propre mise en page."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:19
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:20
+msgid "Plugins"
+msgstr "Extensions"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:30
+msgid "Image Zoom"
+msgstr "Zoom sur l’image"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:32
+msgid "Shoppers look closer at fabric, texture and finish."
+msgstr "Les clients examinent de près le tissu, la texture et la finition."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:42
+msgid "Open images full screen with swipe and zoom."
+msgstr "Ouvrez les images en plein écran avec balayage et zoom."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:52
+msgid "Add YouTube, Vimeo or self-hosted videos to the gallery."
+msgstr "Ajoutez des vidéos YouTube, Vimeo ou auto-hébergées à la galerie."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/constants.js:62
+msgid "Play product videos on Shop page cards."
+msgstr "Lisez les vidéos des produits sur les cartes de la page boutique."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/FeaturesStep.jsx:20
+msgid "Turn On the Features You Want"
+msgstr "Activez les fonctionnalités souhaitées"
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/FeaturesStep.jsx:24
+msgid "Switch features on now. You can fine-tune each one later in Settings."
+msgstr "Activez des fonctionnalités dès maintenant. Vous pourrez affiner chacune d’elles plus tard dans les réglages."
+
+#: build/admin/wcgs-dashboard.js:53 src/admin/pages/wizard/FeaturesStep.jsx:72
+msgid "Upgrade"
+msgstr "Mettre à niveau"
+
+#. translators: %d: number of plugins.
+#. translators: %d: number of installed plugins.
+#: build/admin/wcgs-dashboard.js:55 build/admin/wcgs-dashboard.js:57
+#: src/admin/pages/wizard/index.jsx:458
+#: src/admin/pages/wizard/PluginsStep.jsx:85
+msgid "%d plugin"
+msgid_plural "%d plugins"
+msgstr[0] "%d extension"
+msgstr[1] "%d extensions"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:97
+msgid "Essential Tools for Your Store, Built to Sell More"
+msgstr "Des outils essentiels pour votre boutique, conçus pour vendre plus"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:101
+msgid "Free plugins from the Reno team that work with your product gallery. Choose any to install now."
+msgstr "Des extensions gratuites de l’équipe Reno qui fonctionnent avec votre galerie produit. Choisissez celles à installer maintenant."
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:111
+msgid "All free on WordPress.org"
+msgstr "Toutes gratuites sur WordPress.org"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:137
+msgid "Your account can’t install plugins. Ask a site administrator to install them, or find them on WordPress.org."
+msgstr "Votre compte ne peut pas installer d’extensions. Demandez à un administrateur du site de les installer, ou trouvez-les sur WordPress.org."
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:174
+msgid "Free"
+msgstr "Gratuit"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/PluginsStep.jsx:208
+msgid "Installed"
+msgstr "Installée"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/DoneStep.jsx:75
+msgid "Your Gallery Is Ready"
+msgstr "Votre galerie est prête"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/DoneStep.jsx:81
+msgid "Your choices are live on your product pages. Fine-tune anything in Settings."
+msgstr "Vos choix sont en ligne sur vos pages produit. Affinez ce que vous voulez dans les réglages."
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/DoneStep.jsx:106
+msgid "Go to Settings"
+msgstr "Aller aux réglages"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/DoneStep.jsx:125
+msgid "View a Product"
+msgstr "Voir un produit"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/DoneStep.jsx:130
+msgid "(opens in a new tab)"
+msgstr "(s’ouvre dans un nouvel onglet)"
+
+#: build/admin/wcgs-dashboard.js:55 src/admin/pages/wizard/index.jsx:423
+msgid "Continue"
+msgstr "Continuer"
+
+#. translators: %d: number of plugins to install.
+#: build/admin/wcgs-dashboard.js:56 src/admin/pages/wizard/index.jsx:432
+msgid "Install %d & Finish"
+msgstr "Installer %d et terminer"
+
+#: build/admin/wcgs-dashboard.js:56 src/admin/pages/wizard/index.jsx:438
+msgid "Finish"
+msgstr "Terminer"
+
+#: build/admin/wcgs-dashboard.js:56 src/admin/pages/wizard/index.jsx:443
+msgid "Gallery layout"
+msgstr "Mise en page de la galerie"
+
+#: build/admin/wcgs-dashboard.js:56 src/admin/pages/wizard/index.jsx:447
+msgid "Features on"
+msgstr "Fonctionnalités activées"
+
+#: build/admin/wcgs-dashboard.js:56 src/admin/pages/wizard/index.jsx:455
+msgid "Plugins installed"
+msgstr "Extensions installées"
+
+#: build/admin/wcgs-dashboard.js:57 src/admin/pages/wizard/index.jsx:501
+msgid "Exit Setup"
+msgstr "Quitter la configuration"
+
+#: build/admin/wcgs-dashboard.js:57 src/admin/pages/wizard/index.jsx:588
+msgid "Back"
+msgstr "Retour"
+
+#: build/admin/wcgs-dashboard.js:57 src/admin/pages/wizard/index.jsx:349
+msgid "Your choices could not be saved. Please try again."
+msgstr "Vos choix n’ont pas pu être enregistrés. Veuillez réessayer."
+
+#: block/variation-images/build/block.json
+#: block/variation-images/src/block.json
+msgctxt "block title"
+msgid "Variation Images"
+msgstr "Images de variation"
+
+#: block/variation-images/build/block.json
+#: block/variation-images/src/block.json
+msgctxt "block description"
+msgid "A block to demonstrate extending the Product Editor"
+msgstr "Un bloc d’exemple pour étendre l’éditeur de produits"
+
+#~ msgid "Dashboard"
+#~ msgstr "Tableau de bord"
+
+#~ msgid "Unlimited per-product layouts"
+#~ msgstr "Mises en page par produit illimitées"
+
+#~ msgid "Free includes one per-product layout. Pro lets you create and assign as many as you need."
+#~ msgstr "La version gratuite inclut une mise en page par produit. Pro vous permet d’en créer et d’en attribuer autant que nécessaire."

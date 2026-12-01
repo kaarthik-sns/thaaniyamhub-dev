@@ -4,13 +4,13 @@ Contributors: yithemes
 Tags: woocommerce wishlist, yith woocommerce wishlist, yith wishlist, woocommerce add to wishlist, wishlist for woocommerce
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 4.19.1
+Stable tag: 4.21.1
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 YITH WooCommerce Wishlist add all Wishlist features to your website. Needs WooCommerce to work.
-WooCommerce 11.2.x compatible.
+WooCommerce 11.3.x compatible.
 
 == Description ==
 
@@ -117,6 +117,19 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 12. Label customization options
 
 == Changelog ==
+
+= 4.21.1 - Released on 24 November 2026 =
+
+* Fix: prevent potential XSS through prettyPhoto popup links
+
+= 4.21.0 - Released on 10 November 2026 =
+
+* New: compatibility with WPML Multilingual & Multicurrency for WooCommerce, to convert the price correctly on the wishlist page
+
+= 4.20.0 - Released on 4 November 2026 =
+
+* New: support for WooCommerce 11.3
+* Update: YITH plugin framework
 
 = 4.19.1 - Released on 19 October 2026 =
 
